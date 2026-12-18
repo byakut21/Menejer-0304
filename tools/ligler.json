@@ -1,0 +1,9 @@
+[
+ {"id": "TR1", "ad": "Trendyol Süper Lig", "ulke": "Türkiye", "takim": 18, "sezon_sayfa": "2026–27 Süper Lig"},
+ {"id": "TR2", "ad": "Trendyol 1. Lig", "ulke": "Türkiye", "takim": 20, "sezon_sayfa": "2026–27 TFF 1. Lig"},
+ {"id": "ENG", "ad": "Premier League", "ulke": "İngiltere", "takim": 20, "sezon_sayfa": "2026–27 Premier League"},
+ {"id": "ESP", "ad": "La Liga", "ulke": "İspanya", "takim": 20, "sezon_sayfa": "2026–27 La Liga"},
+ {"id": "ITA", "ad": "Serie A", "ulke": "İtalya", "takim": 20, "sezon_sayfa": "2026–27 Serie A"},
+ {"id": "GER", "ad": "Bundesliga", "ulke": "Almanya", "takim": 18, "sezon_sayfa": "2026–27 Bundesliga"},
+ {"id": "FRA", "ad": "Ligue 1", "ulke": "Fransa", "takim": 18, "sezon_sayfa": "2026–27 Ligue 1"}
+]
