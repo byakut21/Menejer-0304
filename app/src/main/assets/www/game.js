@@ -39,6 +39,88 @@ const PRESET = {
   "3-4-3": [[.5, .04], [.25, .18], [.5, .15], [.75, .18], [.1, .5], [.38, .48], [.62, .48], [.9, .5], [.15, .8], [.5, .85], [.85, .8]],
   "5-3-2": [[.5, .04], [.08, .32], [.3, .17], [.5, .15], [.7, .17], [.92, .32], [.3, .5], [.5, .48], [.7, .5], [.38, .82], [.62, .82]],
 };
+const TALIMAT = {
+  ileri: { ad: "İleri çık", ik: "↑", gol: 1.6, asist: 1.1, def: 0.8, hucum: 0.012, defT: -0.012, derin: 0.08, cakisma: "geride" },
+  geride: { ad: "Geride kal", ik: "↓", gol: 0.5, asist: 0.85, def: 1.25, hucum: -0.008, defT: 0.012, derin: -0.06, cakisma: "ileri" },
+  serbest: { ad: "Serbest rol (yaratıcı)", ik: "★", asist: 1.8, pas: 1.5, gol: 1.1, hucum: 0.008 },
+  sut: { ad: "Daha çok şut çek", ik: "⚽", gol: 1.9, uzak: 1.7 },
+  orta: { ad: "Kanattan orta yap", ik: "↗", asist: 1.4, kafa: 0.05 },
+  ara: { ad: "Ara pası dene", ik: "➶", asist: 1.5, hucum: 0.006, defT: -0.003 },
+  drp: { ad: "Topla ilerle (dripling)", ik: "»", asist: 1.15, gol: 1.25, hucum: 0.006 },
+  sert: { ad: "Sert müdahale", ik: "✖", def: 1.35, kart: 1.7, defT: 0.006 },
+  pres: { ad: "Rakibe baskı yap", ik: "⇢", def: 1.15, pas: 1.1, kond: 1.25, orta: 0.006 },
+};
+const EKIP = {
+  onde: { ad: "Önde bas", ik: "⇈", orta: 0.04, kond: 1.15, derin: 0.07, cakisma: "geride", acik: "Savunma hattı yüksek, rakibe sahasında baskı. Topu erken kazanırsın ama hızlı forvetlere arkayı açarsın." },
+  geride: { ad: "Geride karşıla", ik: "⇊", def: 0.06, orta: -0.04, derin: -0.07, cakisma: "onde", acik: "Derin savunma, alanları kapat. Daha az gol yersin, daha az pozisyon bulursun." },
+  ofsayt: { ad: "Ofsayt tuzağı", ik: "⚑", acik: "Savunma çizgisi birlikte çıkar. Rakip ataklar sık ofsayta düşer; bozulursa net pozisyon verir." },
+  kontra: { ad: "Kontra atak", ik: "⚡", acik: "Topu kazanınca hızlı çık. Rakip topa daha çok sahipken etkilidir." },
+  kanat: { ad: "Kanatlardan oyna", ik: "⇆", kafa: 0.06, acik: "Oyunu kenarlara yay, ortalarla kafa vuruşu ara. Kanat oyuncuları daha çok asist yapar." },
+  kisa: { ad: "Kısa pas", ik: "⋯", orta: 0.03, hucum: -0.01, cakisma: "uzun", acik: "Topa sahip ol, sabırla oyna." },
+  uzun: { ad: "Uzun top", ik: "➚", orta: -0.03, hucum: 0.02, kafa: 0.04, cakisma: "kisa", acik: "Orta sahayı hızlı geç, forvetlere direkt top." },
+  zaman: { ad: "Zaman geçir", ik: "⏱", hucum: -0.1, def: 0.05, acik: "Önde olduğunda oyunu yavaşlat, riske girme." },
+};
+function ekipT(T, tur) { let s = 0; (T.ekip || []).forEach(k => { const v = EKIP[k] && EKIP[k][tur]; if (v) s += v; }); return s; }
+function ekipVar(T, k) { return (T.ekip || []).includes(k); }
+function talCarpan(T, i, tur) { let c = 1; ((T.tal || [])[i] || []).forEach(k => { const v = TALIMAT[k] && TALIMAT[k][tur]; if (v) c *= v; }); return c; }
+function talToplam(T, tur) { let s = 0; T.ilk.forEach((id, i) => { if (id) ((T.tal || [])[i] || []).forEach(k => { const v = TALIMAT[k] && TALIMAT[k][tur]; if (v) s += v; }); }); return s; }
+function aiEkip(t) {
+  const l = ligTakimlari(t.lig).map(takimGucu).sort((a, b) => b - a), s = l.indexOf(takimGucu(t)) / Math.max(1, l.length - 1), e = [];
+  if (s < 0.3) { e.push(R() < 0.6 ? "onde" : "kisa"); if (R() < 0.4) e.push("kisa"); }
+  else if (s > 0.65) { e.push("geride"); if (R() < 0.6) e.push("kontra"); }
+  if (R() < 0.3) e.push("kanat"); if (R() < 0.12) e.push("ofsayt");
+  return [...new Set(e)].filter((k, i, a) => !(EKIP[k].cakisma && a.indexOf(EKIP[k].cakisma) >= 0 && a.indexOf(EKIP[k].cakisma) < i));
+}
+function talOner(t) { t.taktik.tal = talHesap(t.taktik.ilk, t.taktik.poz); }
+function talHesap(ilk, poz) {
+  const tal = [];
+  ilk.forEach((id, i) => {
+    const p = id && oy(id), l = []; tal[i] = l; if (!p || i === 0) return;
+    const r = rolBul(poz[i], i), o = p.oz;
+    if (["LB", "RB", "LWB", "RWB"].includes(r)) { if (o.hiz >= 14 && o.day >= 13) l.push("ileri"); if (o.ort >= 13) l.push("orta"); }
+    if (r === "CB" && o.agr >= 15) l.push("sert");
+    if (r === "CDM") { l.push("geride"); if (o.kap >= 15) l.push("sert"); }
+    if (r === "CAM" || (r === "CM" && o.viz >= 15)) { if (o.viz >= 14) l.push("serbest"); if (o.pas >= 15) l.push("ara"); }
+    if (["LM", "RM", "LW", "RW"].includes(r)) { if (o.drp >= 15) l.push("drp"); if (o.ort >= 14) l.push("orta"); }
+    if (["ST", "LW", "RW", "CAM"].includes(r) && (o.bit >= 16 || o.uzk >= 16)) l.push("sut");
+    if (r === "ST" && o.day >= 14 && o.agr >= 13) l.push("pres");
+  });
+  return tal;
+}
+const ANT_ODAK = {
+  genel: { ad: "Genel", oz: null }, hucum: { ad: "Hücum (bitiricilik, şut)", oz: ["bit", "uzk", "kon", "sgk", "kaf"] }, teknik: { ad: "Teknik (pas, top kontrolü)", oz: ["pas", "tek", "drp", "viz", "ort"] },
+  savunma: { ad: "Savunma (markaj, top kapma)", oz: ["kap", "mrk", "kaf", "ons", "agr"] }, fizik: { ad: "Fizik (hız, dayanıklılık)", oz: ["hiz", "cev", "day", "kuv", "zip"] },
+  kaleci: { ad: "Kalecilik", oz: ["ref", "ell", "bir", "kkon", "deg"] }, duran: { ad: "Duran top (frikik, penaltı)", oz: ["frk", "pen", "ort"] }, dinlen: { ad: "Dinlenme", oz: null },
+};
+const ANT_YOG = { hafif: { ad: "Hafif", c: 0.65, kond: 8, sak: 0.3 }, normal: { ad: "Normal", c: 1, kond: 0, sak: 1 }, yogun: { ad: "Yoğun", c: 1.5, kond: -8, sak: 2.5 } };
+const POZ_OZ = { K: ["ref", "ell", "bir", "kkon", "deg", "ons"], D: ["kap", "mrk", "kaf", "kuv", "ons", "hiz"], OS: ["pas", "tek", "viz", "day", "drp", "kap"], F: ["bit", "kon", "tek", "hiz", "kaf", "sgk"] };
+function yasGelisim(y) { return y <= 19 ? 0.14 : y <= 21 ? 0.105 : y <= 23 ? 0.07 : y <= 26 ? 0.03 : y <= 29 ? 0.005 : y <= 31 ? -0.025 : y <= 33 ? -0.05 : -0.09; }
+function antrenmanHaftasi() {
+  const ben = benim();
+  S.takimlar.forEach(t => t.oyuncular.forEach(p => {
+    const a = p.ant || {}, od = ANT_ODAK[a.odak || "genel"] || ANT_ODAK.genel, yg = ANT_YOG[a.yog || "normal"];
+    const oynadi = p.oynadiH === S.hafta, dinlen = a.odak === "dinlen";
+    let d = yasGelisim(p.yas);
+    if (d > 0) d *= Math.min(1, Math.max(0, p.pot - p.guc) / 6) * (dinlen ? 0.2 : yg.c) * (oynadi ? 1.3 : 0.85) * (p.kiralik ? 1.15 : 1);
+    else d *= dinlen ? 1.1 : yg.c > 1 ? 0.75 : 1; // yoğun antrenman düşüşü yavaşlatır
+    d *= 0.7 + R() * 0.6;
+    p.gp = (p.gp || 0) + d;
+    if (yg.kond) p.kond = kis(p.kond + yg.kond, 30, 100);
+    if (dinlen) p.kond = Math.min(100, p.kond + 10);
+    if (!dinlen && R() < 0.004 * yg.sak && !p.sakat) { p.sakat = ri(1, 3); if (t === ben) haberEkle("Antrenman", `${p.ad} antrenmanda sakatlandı`, `${p.ad} ${p.sakat} hafta yok.`); }
+    if (p.gp >= 1 && p.guc < 95) {
+      p.gp -= 1; p.guc++; if (p.guc > p.pot) p.pot = p.guc;
+      const havuz = (od.oz || POZ_OZ[grup(p)]).filter(k => p.oz[k] < 20);
+      for (let n = 0; n < 2 && havuz.length; n++) { const k = havuz.splice(Math.floor(R() * havuz.length), 1)[0]; p.oz[k]++; }
+      p.sezonGel = (p.sezonGel || 0) + 1;
+      if (t === ben) haberEkle("Antrenman", `${p.ad} gelişiyor ▲`, `${p.ad} (${p.yas}) antrenmanlarda ilerleme kaydetti. Yeteneği arttı${od.oz ? ` (${od.ad.split(" (")[0]} odaklı)` : ""}.`);
+    } else if (p.gp <= -1) {
+      p.gp += 1; p.guc = Math.max(40, p.guc - 1);
+      ["hiz", "cev", "day", "zip"].forEach(k => { if (R() < 0.5) p.oz[k] = Math.max(1, p.oz[k] - 1); });
+      p.sezonGel = (p.sezonGel || 0) - 1;
+    }
+  }));
+}
 const MENTALITE = { "Çok Savunma": [0.88, 1.1], "Savunma": [0.94, 1.05], "Dengeli": [1, 1], "Hücum": [1.06, 0.95], "Çok Hücum": [1.11, 0.89] };
 const PRES = { "Düşük": [0.97, 0.8], "Normal": [1, 1], "Yüksek": [1.04, 1.3] };
 const TEMPO = { "Yavaş": [0.92, 1.03], "Normal": [1, 1], "Hızlı": [1.08, 0.97] };
@@ -59,6 +141,7 @@ function haftaTarih(h) { const bas = new Date(S.sezonYil, 7, 8); let g = h * 7; 
 function tarihYaz(d) { return GUNLER[d.getDay()] + ", " + d.getDate() + " " + AYLAR[d.getMonth()] + " " + d.getFullYear(); }
 function transferAcik() { return S.sezonBitti || S.hafta <= 3 || (S.hafta >= 18 && S.hafta <= 21); }
 const SEZON_HAFTA = 38;
+const SH = () => (S && S.sezonHafta) || SEZON_HAFTA;
 
 // ================= veri erişimi =================
 function indeksle() { OY = new Map(); S.takimlar.forEach(t => t.oyuncular.forEach(p => OY.set(p.id, { p, t }))); }
@@ -98,7 +181,7 @@ function etkin(p, rol) { return p.guc * uyum(p, rol) * (0.72 + 0.28 * p.kond / 1
 function yeniOyuncuAlan(p) { Object.assign(p, { kond: 100, moral: 70, form: 6.5, sakat: 0, ceza: 0, sari: 0, gol: 0, asist: 0, mac: 0, puanTop: 0, mom: 0, satilik: false }); }
 function tabloSifir() { return { o: 0, g: 0, b: 0, m: 0, ag: 0, yg: 0, p: 0, form: [] }; }
 function butceHesap(t) { return +(2 * Math.pow(1.22, takimGucu(t) - 65)).toFixed(1); }
-function yeniOyun(menajer, takimId) {
+function yeniOyun(menajer, takimId, guncel) {
   const v = JSON.parse(JSON.stringify(window.LIG_VERI));
   S = { surum: SURUM, menajer, takimId, sezonYil: 2026, hafta: 0, sezonBitti: false, haberler: [], teklifler: [], takip: [], sonId: 0, guven: 60, gecmis: [], hiz: 1, mod: "onemli", kupalar: [] };
   S.takimlar = v.takimlar; S.ligler = v.ligler;
@@ -112,16 +195,36 @@ function yeniOyun(menajer, takimId) {
   S.oyuncuSonId = maxId;
   hazirla();
   S.takimlar.forEach(t => otoKadro(t));
-  fiksturHazirla();
+  formHesapla();
+  fiksturHazirla(guncel);
   hedefBelirle();
   const t = benim();
   haberEkle("Yönetim", `${t.ad}'da yeni dönem`, `${t.ad} yönetimi <b>${esc(menajer)}</b>'i teknik direktör olarak açıkladı. Yönetimin sezon beklentisi: <b>${hedefYazi(t.hedef)}</b>. Transfer bütçesi: <b>${para(t.bakiye)}</b>.`);
-  haberEkle("Lig", "2026/27 sezonu başlıyor", `7 ligde ${S.takimlar.length} takım ve ${OY.size} oyuncu. Kadrolar Aralık 2026 itibarıyla günceldir. Yaz transfer dönemi 4. haftaya, ara transfer dönemi 19-22. haftalara kadar açık.`);
+  if (guncel) {
+    const L = lig(t.lig), sira = tablo(t.lig).findIndex(x => x.id === t.id) + 1;
+    haberEkle("Lig", "Güncel sezondan devam", `Gerçek puan durumu yüklendi (${esc(L.gercek && L.gercek.guncelleme || "")} itibarıyla). ${t.ad} şu an ${esc(L.ad)}'de <b>${sira}.</b> sırada, ${t.puan.p} puanla. Oyun devre arasında, ara transfer dönemi açıkken başlıyor. Oyuncu istatistikleri bu noktadan itibaren sayılır.`);
+  } else haberEkle("Lig", "2026/27 sezonu başlıyor", `7 ligde ${S.takimlar.length} takım ve ${OY.size} oyuncu. Kadrolar Aralık 2026 itibarıyla günceldir. Yaz transfer dönemi 4. haftaya, ara transfer dönemi 19-22. haftalara kadar açık.`);
   kaydet();
 }
 function hazirla() { S.takimlarMap = {}; S.takimlar.forEach(t => S.takimlarMap[t.id] = t); indeksle(); }
+function formHesapla() {
+  // gerçek tablodaki maç başı puanı, kadro gücüne göre beklenenle karşılaştır -> takım formu / uyumu
+  S.ligler.forEach(l => {
+    const sat = ((l.gercek && l.gercek.satirlar) || []).filter(r => r.g + r.b + r.m >= 5);
+    if (sat.length < 6) return;
+    const v = sat.map(r => ({ t: takim(r.id), ppg: (3 * r.g + r.b + (r.ek || 0)) / (r.g + r.b + r.m) })).filter(x => x.t);
+    const xs = v.map(x => takimGucu(x.t)), ys = v.map(x => x.ppg), n = v.length;
+    const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+    let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
+    const egim = sxx ? sxy / sxx : 0;
+    v.forEach((x, i) => { const bek = my + egim * (xs[i] - mx); x.t.formB = +kis((ys[i] - bek) * 0.17, -0.1, 0.16).toFixed(3); x.t.gercekPpg = +ys[i].toFixed(2); });
+  });
+}
+function formYazi(t) { const f = t.formB || 0; return f >= 0.06 ? '<span class="yesilY">Çok iyi</span>' : f >= 0.02 ? '<span class="yesilY">İyi</span>' : f > -0.02 ? "Normal" : f > -0.05 ? '<span class="sariY">Kötü</span>' : '<span class="kirmiziY">Çok kötü</span>'; }
 function hedefBelirle() {
-  const t = benim(), l = ligTakimlari(t.lig).sort((a, b) => takimGucu(b) - takimGucu(a)), n = l.length, s = l.indexOf(t) + 1;
+  const t = benim(), l = ligTakimlari(t.lig).sort((a, b) => takimGucu(b) * (1 + (b.formB || 0)) - takimGucu(a) * (1 + (a.formB || 0))), n = l.length;
+  let s = l.indexOf(t) + 1;
+  if (S.guncel && t.puan.o) s = Math.round((s + tablo(t.lig).findIndex(x => x.id === t.id) + 1) / 2);
   if (t.lig === "TR2") t.hedef = s <= 3 ? 2 : s <= 8 ? 6 : s <= 14 ? 12 : n - 3;
   else t.hedef = s <= 1 ? 1 : s <= 3 ? 3 : s <= 6 ? 6 : s <= 10 ? 10 : n - 3;
 }
@@ -137,7 +240,35 @@ function fiksturUret(ids) {
   }
   return ilk.concat(ilk.map(h => h.map(m => ({ ev: m.dep, dep: m.ev, s: null }))));
 }
-function fiksturHazirla() {
+function yay(dizi, bas, son) { // turları [bas, son) haftalarına boş haftalarla yay
+  const n = son - bas, k = dizi.length, cik = {};
+  if (k >= n) { dizi.forEach((x, i) => cik[bas + i] = x); return cik; }
+  const bos = new Set(); for (let i = 0; i < n - k; i++) bos.add(bas + Math.round((i + 1) * n / (n - k + 1)) - 1);
+  let j = 0; for (let h = bas; h < son && j < k; h++) if (!bos.has(h)) cik[h] = dizi[j++];
+  return cik;
+}
+function fiksturHazirla(guncel) {
+  S.sezonHafta = SEZON_HAFTA;
+  if (guncel) {
+    const H0 = 18, plan = {};
+    S.ligler.forEach(l => {
+      const ids = ligTakimlari(l.id).map(t => t.id), tur = fiksturUret(ids);
+      const sat = (l.gercek && l.gercek.satirlar) || [], oyn = sat.map(r => r.g + r.b + r.m);
+      const k = sat.length >= ids.length - 2 && oyn.length ? Math.min(Math.min(...oyn), H0) : 0;
+      plan[l.id] = { tur, k };
+      S.sezonHafta = Math.max(S.sezonHafta, H0 + tur.length - k);
+      // gerçek puanları yükle
+      sat.forEach(r => { const t = takim(r.id); if (!t) return; t.puan = { o: r.g + r.b + r.m, g: r.g, b: r.b, m: r.m, ag: r.ag, yg: r.yg, p: 3 * r.g + r.b + (r.ek || 0), form: [] }; });
+    });
+    S.ligler.forEach(l => {
+      const { tur, k } = plan[l.id];
+      const gec = tur.slice(0, k).map(h => h.map(m => ({ ...m, gecti: true })));
+      const a = yay(gec, 0, H0), b = yay(tur.slice(k), H0, S.sezonHafta);
+      l.fikstur = []; for (let h = 0; h < S.sezonHafta; h++) l.fikstur.push(a[h] || b[h] || []);
+    });
+    S.hafta = H0; S.guncel = true;
+    return;
+  }
   S.ligler.forEach(l => {
     const ids = ligTakimlari(l.id).map(t => t.id);
     const tur = fiksturUret(ids); // 34 veya 38 tur
@@ -166,6 +297,7 @@ function otoKadro(t) {
   ["D", "OS", "F", "OS", "D", "F", "OS", "D"].forEach(g => { if (yedek.length >= 9) return; const p = ad.filter(x => !kul.has(x.id) && grup(x) === g).sort((a, b) => b.guc * b.kond - a.guc * a.kond)[0]; if (p) { yedek.push(p.id); kul.add(p.id); } });
   ad.filter(p => !kul.has(p.id)).sort((a, b) => b.guc - a.guc).forEach(p => { if (yedek.length < 9) { yedek.push(p.id); kul.add(p.id); } });
   t.taktik.ilk = ilk; t.taktik.yedek = yedek;
+  if (t.id !== (S && S.takimId)) { talOner(t); if (!t.taktik.ekip) t.taktik.ekip = aiEkip(t); } else { if (!t.taktik.tal) t.taktik.tal = []; if (!t.taktik.ekip) t.taktik.ekip = []; }
 }
 function kadroDuzelt(t) {
   const sahip = id => id && OY.get(id) && OY.get(id).t === t && oynayabilir(oy(id));
@@ -179,7 +311,7 @@ function kadroDuzelt(t) {
   });
   t.oyuncular.filter(p => oynayabilir(p) && !t.taktik.ilk.includes(p.id) && !t.taktik.yedek.includes(p.id)).sort((a, b) => b.guc - a.guc).forEach(p => { if (t.taktik.yedek.length < 9) t.taktik.yedek.push(p.id); });
 }
-function presetUygula(poz, ilk, ad) {
+function presetUygula(poz, ilk, ad, tal) {
   // mevcut oyuncuları yeni dizilişe, mevkilerine göre dağıt; eksik oyuncu varsa en ileri pozisyonlar boş kalır
   const yeni = PRESET[ad].map(x => x.slice());
   const aktifler = ilk.map((id, i) => ({ id, i })).filter(x => x.id && x.i > 0);
@@ -198,12 +330,13 @@ function presetUygula(poz, ilk, ad) {
   // boş kalan pozisyonları sahanın dışına koy
   yeniIlk.forEach((id, i) => { if (!id && i > 0) sonPoz[i] = [0.5, -1]; });
   for (let i = 0; i < 11; i++) { poz[i] = sonPoz[i]; ilk[i] = yeniIlk[i]; }
+  if (tal) for (let i = 0; i < 11; i++) tal[i] = [];
 }
 
 // ================= maç motoru =================
 function tarafKur(t) {
   kadroDuzelt(t);
-  return { t, ilk: t.taktik.ilk.slice(), poz: t.taktik.poz.map(x => x.slice()), yedek: t.taktik.yedek.slice(), men: t.taktik.men, pres: t.taktik.pres, tempo: t.taktik.tempo || "Normal",
+  return { t, ekip: (t.taktik.ekip || []).slice(), ilk: t.taktik.ilk.slice(), poz: t.taktik.poz.map(x => x.slice()), tal: (t.taktik.tal || []).map(x => (x || []).slice()), yedek: t.taktik.yedek.slice(), men: t.taktik.men, pres: t.taktik.pres, tempo: t.taktik.tempo || "Normal",
     degis: 0, gol: 0, sut: 0, isabet: 0, korner: 0, faul: 0, ofsayt: 0, kart: [], puan: {}, golcu: [], oynayan: new Set(t.taktik.ilk.filter(Boolean)), cikan: new Set(), atilan: new Set() };
 }
 function saha(T, i) { return T.ilk[i] ? oy(T.ilk[i]) : null; }
@@ -222,11 +355,11 @@ function birimler(T) {
     else if (gr === "D") { D += g; nD++; } else if (gr === "OS") { O += g; nO++; } else { F += g; nF++; }
   });
   const [mA, mD] = MENTALITE[T.men], [pr] = PRES[T.pres], [tA, tD] = TEMPO[T.tempo];
-  const eksik = Math.max(0, 11 - n), c = 1 - eksik * 0.075;
+  const eksik = Math.max(0, 11 - n), c = (1 - eksik * 0.075) * (1 + (T.t.formB || 0));
   return {
-    def: ((D + 0.3 * O) / Math.max(1, nD + 0.3 * nO)) * (1 + (nD - 4) * 0.035) * mD * tD * c,
-    orta: (nO ? O / nO : 40) * (1 + (nO - 4) * 0.035) * pr * c,
-    hucum: ((F + 0.35 * O) / Math.max(1, nF + 0.35 * nO)) * (1 + (nF - 2) * 0.04) * mA * tA * c, K,
+    def: ((D + 0.3 * O) / Math.max(1, nD + 0.3 * nO)) * (1 + (nD - 4) * 0.035) * mD * tD * c * (1 + talToplam(T, "defT") + ekipT(T, "def")),
+    orta: (nO ? O / nO : 40) * (1 + (nO - 4) * 0.035) * pr * c * (1 + talToplam(T, "orta") + ekipT(T, "orta")),
+    hucum: ((F + 0.35 * O) / Math.max(1, nF + 0.35 * nO)) * (1 + (nF - 2) * 0.04) * mA * tA * c * (1 + talToplam(T, "hucum") + ekipT(T, "hucum")), K,
   };
 }
 const YZ = {
@@ -250,7 +383,8 @@ function oyuncuSec(T, tur, haric) {
     kart: x => ({ F: 1, OS: 2.2, D: 3 }[ROL_GRUP[x[2]]]) * (x[0].oz.agr + 4),
     hepsi: x => 1,
   }[tur];
-  return agirlik(l, w)[0];
+  const kanat = tur === "asist" && ekipVar(T, "kanat");
+  return agirlik(l, x => w(x) * talCarpan(T, x[1], tur) * (kanat && ["LB", "RB", "LWB", "RWB", "LM", "RM", "LW", "RW"].includes(x[2]) ? 1.35 : 1))[0];
 }
 function puanEkle(T, p, v) { if (p && T.puan[p.id] !== undefined) T.puan[p.id] = kis(T.puan[p.id] + v, 3, 10); }
 function dkYazi(M) { return M.yari === 1 && M.dk > 45 ? "45+" + (M.dk - 45) : M.yari === 2 && M.dk > 90 ? "90+" + (M.dk - 90) : String(M.dk); }
@@ -259,7 +393,7 @@ function dakikaOyna(M) {
   M.dk++;
   const O = [], e = birimler(M.ev), d = birimler(M.dep);
   e.orta *= 1.035; e.hucum *= 1.03;
-  [M.ev, M.dep].forEach(T => { const dus = 0.21 * PRES[T.pres][1]; sahadakiler(T).forEach(([p]) => { p.kond = Math.max(15, p.kond - dus * (1.3 - p.oz.day / 33)); }); });
+  [M.ev, M.dep].forEach(T => { const dus = 0.21 * PRES[T.pres][1] * (ekipVar(T, "onde") ? EKIP.onde.kond : 1); sahadakiler(T).forEach(([p, i]) => { p.kond = Math.max(15, p.kond - dus * talCarpan(T, i, "kond") * (1.3 - p.oz.day / 33)); }); });
   const pEv = Math.pow(e.orta, 2.2) / (Math.pow(e.orta, 2.2) + Math.pow(d.orta, 2.2));
   M.top[0] += pEv; M.top[1] += 1 - pEv;
   const evTop = R() < pEv, A = evTop ? M.ev : M.dep, B = evTop ? M.dep : M.ev, a = evTop ? e : d, b = evTop ? d : e;
@@ -269,7 +403,13 @@ function dakikaOyna(M) {
   if (p1) an.zincir.push(p1.id); if (p2) an.zincir.push(p2.id);
   if (p1 && p2 && R() < 0.12) O.push({ y: yz(YZ.pas, p1.ad, soyad(p2.ad)) });
   if (R() < 0.56) {
-    const q = Math.pow(a.hucum, 1.9) / (Math.pow(a.hucum, 1.9) + Math.pow(b.def, 1.9));
+    let q = Math.pow(a.hucum, 1.9) / (Math.pow(a.hucum, 1.9) + Math.pow(b.def, 1.9));
+    if (ekipVar(A, "kontra") && a.orta < b.orta) q += 0.05;
+    if (ekipVar(B, "onde")) { const hz = sahadakiler(A).filter(x => ROL_GRUP[x[2]] === "F").map(x => x[0].oz.hiz); if (hz.length) q += (hz.reduce((s, v) => s + v, 0) / hz.length - 12) * 0.006; }
+    if (ekipVar(B, "ofsayt")) {
+      if (R() < 0.13) { A.ofsayt++; an.tur = "ofsayt"; O.push({ y: `Ofsayt! ${B.t.ad} ofsayt tuzağını başarıyla kurdu.`, z: 0.6 }); O.forEach(o => { o.dk = dkYazi(M); M.olaylar.push(o); }); return O; }
+      q += 0.03;
+    }
     an.tur = "atak";
     const asistAday = oyuncuSec(A, "asist");
     if (asistAday) an.zincir.push(asistAday.id);
@@ -278,7 +418,8 @@ function dakikaOyna(M) {
       if (an.zincir[an.zincir.length - 1] === s.id) an.zincir.pop();
       an.sutcu = s.id;
       A.sut++;
-      const uzak = R() < s.oz.uzk / 55, kafa = !uzak && R() < 0.15 + s.oz.kaf / 120;
+      const si = A.ilk.indexOf(s.id);
+      const uzak = R() < s.oz.uzk / 55 * talCarpan(A, si, "uzak"), kafa = !uzak && R() < 0.15 + s.oz.kaf / 120 + talToplam(A, "kafa") + ekipT(A, "kafa");
       an.uzak = uzak; an.kafa = kafa;
       const st = uzak ? s.oz.uzk : kafa ? s.oz.kaf : s.oz.bit;
       const kl = saha(B, 0);
@@ -292,7 +433,7 @@ function dakikaOyna(M) {
           puanEkle(A, s, 1.1); puanEkle(A, as, 0.6); puanEkle(B, kl, -0.45);
           sahadakiler(A).forEach(([p]) => puanEkle(A, p, 0.08)); sahadakiler(B).forEach(([p]) => puanEkle(B, p, -0.08));
           O.push({ y: yz(YZ.sut, s.ad).replace("şutunu çekti", uzak ? "uzaktan vurdu" : kafa ? "kafayı vurdu" : "şutunu çekti"), z: 0.72 });
-          O.push({ c: "gol", y: yz(YZ.gol, s.ad) + (as ? ` (Asist: ${as.ad})` : "") + `  ${M.ev.t.kisa} ${M.ev.gol}-${M.dep.gol} ${M.dep.t.kisa}`, z: 0.86, gol: true });
+          O.push({ c: "gol", y: yz(YZ.gol, s.ad) + (as ? ` (Asist: ${as.ad})` : "") + `  ${M.ev.t.kisa} ${M.ev.gol}-${M.dep.gol} ${M.dep.t.kisa}`, z: 0.86, gol: true, skor: [M.ev.gol, M.dep.gol], taraf: A === M.ev ? "ev" : "dep", golcu: s.ad });
         } else {
           an.tur = "kurtar"; puanEkle(B, kl, 0.2);
           if (R() < 0.35) { A.korner++; an.korner = true; }
@@ -340,10 +481,10 @@ function degistir(T, cikanId, girenId) {
 function aiDegisiklik(M, T) {
   const O = []; if (T.degis >= 5) return O;
   // kırmızı karttan sonra şekli düzelt
-  if (T.atilan.size && !T.duzeltildi) { T.duzeltildi = true; presetUygula(T.poz, T.ilk, T.t.taktik.diz in PRESET ? T.t.taktik.diz : "4-4-2"); }
+  if (T.atilan.size && !T.duzeltildi) { T.duzeltildi = true; presetUygula(T.poz, T.ilk, T.t.taktik.diz in PRESET ? T.t.taktik.diz : "4-4-2", T.tal); }
   const l = sahadakiler(T);
   const aday = l.filter(x => x[0].sakatYeni).concat(M.dk > 58 && R() < 0.1 ? l.filter(x => x[0].kond < 64).sort((a, b) => a[0].kond - b[0].kond).slice(0, 1) : []);
-  if (M.dk > 70 && R() < 0.04) { const fark = (T === M.ev ? M.ev.gol - M.dep.gol : M.dep.gol - M.ev.gol); if (fark < 0) T.men = "Hücum"; else if (fark > 0) T.men = "Savunma"; }
+  if (M.dk > 70 && R() < 0.04) { const fark = (T === M.ev ? M.ev.gol - M.dep.gol : M.dep.gol - M.ev.gol); if (fark < 0) { T.men = "Hücum"; T.ekip = T.ekip.filter(x => x !== "zaman"); } else if (fark > 0) { T.men = "Savunma"; if (M.dk > 80 && !T.ekip.includes("zaman")) T.ekip.push("zaman"); } }
   aday.forEach(([c, i, r]) => {
     if (T.degis >= 5) return;
     const g = T.yedek.map(oy).filter(p => oynayabilir(p) && (r === "GK") === (grup(p) === "K")).sort((a, b) => etkin(b, r) - etkin(a, r))[0];
@@ -360,7 +501,7 @@ function macBitir(M) {
     if (B.gol === 0) { puanEkle(A, saha(A, 0), 0.7); sahadakiler(A).filter(x => ROL_GRUP[x[2]] === "D").forEach(x => puanEkle(A, x[0], 0.3)); }
     const md = s === "G" ? 6 : s === "B" ? 0 : -6;
     A.t.oyuncular.forEach(p => {
-      if (A.oynayan.has(p.id)) { p.mac++; const pu = A.puan[p.id] || 6.4; p.puanTop += pu; p.form = p.form * 0.6 + pu * 0.4; p.moral = kis(p.moral + md + (pu - 6.6) * 3, 5, 100); }
+      if (A.oynayan.has(p.id)) { p.mac++; p.oynadiH = S.hafta; const pu = A.puan[p.id] || 6.4; p.puanTop += pu; p.form = p.form * 0.6 + pu * 0.4; p.moral = kis(p.moral + md + (pu - 6.6) * 3, 5, 100); }
       else { if (p.guc > takimGucu(A.t) && p.mac < S.hafta * 0.4) p.moral = kis(p.moral - 1.5, 5, 100); p.moral = kis(p.moral + md * 0.3, 5, 100); }
       if (p.sakatYeni) { p.sakat = p.sakatYeni; delete p.sakatYeni; }
     });
@@ -385,12 +526,12 @@ function hizliMac(ev, dep) {
 }
 
 // ================= hafta akışı =================
-function buHaftaMac(t) { t = t || benim(); const l = lig(t.lig); if (S.hafta >= SEZON_HAFTA) return null; return l.fikstur[S.hafta].find(m => m.ev === t.id || m.dep === t.id) || null; }
+function buHaftaMac(t) { t = t || benim(); const l = lig(t.lig); if (S.hafta >= SH()) return null; return l.fikstur[S.hafta].find(m => m.ev === t.id || m.dep === t.id) || null; }
 function golcuOzet(M) { return { ev: M.ev.golcu.map(g => soyad(g.ad) + " " + g.dk + "'"), dep: M.dep.golcu.map(g => soyad(g.ad) + " " + g.dk + "'") }; }
 function digerMaclar(haric) {
   const canliListe = [];
   S.ligler.forEach(l => (l.fikstur[S.hafta] || []).forEach(m => {
-    if (m === haric || m.s) return;
+    if (m === haric || m.s || m.gecti) return;
     const e = takim(m.ev), d = takim(m.dep);
     if (e.id !== S.takimId) otoKadro(e); if (d.id !== S.takimId) otoKadro(d);
     const M = hizliMac(e, d); m.s = [M.ev.gol, M.dep.gol]; m.g = golcuOzet(M);
@@ -404,6 +545,7 @@ function haftaIlerle() {
   // benim maçım yoksa (bay haftası) diğerlerini oynat
   if (!buHaftaMac()) { cezalariBaslat(); digerMaclar(null); cezalariDus(); haberEkle("Lig", `${S.hafta + 1}. hafta`, `Bu hafta maçın yoktu. Ligde ${S.hafta + 1}. hafta maçları oynandı.`); }
   S.takimlar.forEach(t => t.oyuncular.forEach(p => { if (p.sakat > 0) p.sakat--; p.kond = Math.min(100, p.kond + ri(22, 32)); }));
+  antrenmanHaftasi();
   S.hafta++;
   S.takimlar.forEach(t => { const maas = t.oyuncular.reduce((x, p) => x + p.maas, 0) / 52; t.bakiye = +(t.bakiye - maas * 0.12 + t.butce * 0.004).toFixed(3); });
   if (transferAcik()) { aiTransferler(); teklifUret(); }
@@ -411,7 +553,7 @@ function haftaIlerle() {
   if (S.hafta === 18) haberEkle("Transfer", "Ara transfer dönemi açıldı", "Devre arası: ara transfer dönemi 22. haftaya kadar açık.");
   if (S.hafta === 22) haberEkle("Transfer", "Ara transfer dönemi kapandı", "");
   guvenGuncelle();
-  if (S.hafta >= SEZON_HAFTA) sezonSonu();
+  if (S.hafta >= SH()) sezonSonu();
   kaydet();
 }
 function guvenGuncelle() {
@@ -467,7 +609,7 @@ function aiTransferler() {
     const ag = takimGucu(alici), ad = [];
     for (let k = 0; k < 60; k++) {
       const t = sec(S.takimlar); if (t === alici || t.id === S.takimId || t.oyuncular.length <= 21) continue;
-      const p = sec(t.oyuncular), v = deger(p) * onem(p, t);
+      const p = sec(t.oyuncular); if (p.kiralik) continue; const v = deger(p) * onem(p, t);
       if (v < alici.bakiye * 0.85 && p.guc >= ag - 3 && p.guc <= ag + 7 && takimGucu(t) <= ag + 3) ad.push([p, t, v]);
     }
     if (!ad.length) continue;
@@ -476,7 +618,7 @@ function aiTransferler() {
 }
 function teklifUret() {
   const ben = benim(); if (R() > 0.38 || ben.oyuncular.length <= 18) return;
-  const hedef = ben.oyuncular.filter(p => p.satilik || p.guc >= takimGucu(ben) - 2);
+  const hedef = ben.oyuncular.filter(p => !p.kiralik && (p.satilik || p.guc >= takimGucu(ben) - 2));
   if (!hedef.length) return;
   const p = agirlik(hedef, x => x.satilik ? 6 : 1), v = deger(p);
   const ad = S.takimlar.filter(t => t !== ben && t.bakiye > v * 0.8 && takimGucu(t) >= p.guc - 4);
@@ -484,6 +626,13 @@ function teklifUret() {
   const al = sec(ad), miktar = +(v * (0.85 + R() * 0.6)).toFixed(2);
   S.teklifler.push({ id: ++S.sonId, pid: p.id, al: al.id, miktar });
   haberEkle("Transfer", `${p.ad} için teklif`, `${al.ad} (${lig(al.lig).ad}), ${p.ad} için <b>${para(miktar)}</b> teklif etti. Transfer ekranındaki "Gelen Teklifler"den yanıt verebilirsin.`);
+}
+function kiralikGonder(p, hedef) {
+  const ben = benim();
+  ben.oyuncular = ben.oyuncular.filter(x => x !== p); kadroDuzelt(ben);
+  hedef.oyuncular.push(p); OY.set(p.id, { p, t: hedef }); p.kiralik = { sahip: ben.id };
+  otoKadro(hedef);
+  haberEkle("Kulüp", `${p.ad} kiralık gitti`, `${p.ad}, sezon sonuna kadar ${hedef.ad}'a (${lig(hedef.lig).ad}) kiralandı. Maç oynayarak daha hızlı gelişecek; sezon sonunda geri dönecek.`);
 }
 function teklifYanit(id, kabul) {
   const tk = S.teklifler.find(x => x.id === id); S.teklifler = S.teklifler.filter(x => x.id !== id);
@@ -532,16 +681,14 @@ function gencUret(t) {
 }
 function yeniSezon() {
   S.sezonYil++; S.hafta = 0; S.sezonBitti = false; S.teklifler = [];
+  // kiralıktaki oyuncular kulüplerine döner
+  OY.forEach(({ p, t }) => { if (p.kiralik) { const sahip = takim(p.kiralik.sahip); t.oyuncular = t.oyuncular.filter(x => x !== p); t.taktik.ilk = t.taktik.ilk.map(x => x === p.id ? null : x); t.taktik.yedek = t.taktik.yedek.filter(x => x !== p.id); sahip.oyuncular.push(p); OY.set(p.id, { p, t: sahip }); if (sahip.id === S.takimId) haberEkle("Kulüp", `${p.ad} kiralıktan döndü`, `${p.ad} ${t.ad}'daki kiralık döneminde ${p.mac} maça çıktı, ${p.gol} gol attı.`); delete p.kiralik; } });
   if (S.ligDegisim) { S.ligDegisim.dusen.forEach(id => takim(id).lig = "TR2"); S.ligDegisim.cikan.forEach(id => takim(id).lig = "TR1"); S.ligDegisim = null; }
   S.takimlar.forEach(t => {
-    t.puan = tabloSifir();
+    t.puan = tabloSifir(); t.formB = +((t.formB || 0) * 0.4).toFixed(3);
     const ayr = [];
     t.oyuncular.forEach(p => {
-      p.yas++;
-      const gl = p.yas <= 21 ? ri(1, 5) : p.yas <= 24 ? ri(0, 3) : p.yas <= 29 ? ri(-1, 1) : p.yas <= 32 ? ri(-3, 0) : ri(-5, -1);
-      const eski = p.guc; p.guc = kis(Math.min(Math.max(p.pot, p.guc), p.guc + gl), 40, 95);
-      const fark = p.guc - eski;
-      Object.keys(p.oz).forEach(k => { if (R() < 0.45 && fark) p.oz[k] = kis(p.oz[k] + Math.sign(fark) * ri(0, 1), 1, 20); });
+      p.yas++; p.sezonGel = 0;
       Object.assign(p, { gol: 0, asist: 0, mac: 0, puanTop: 0, mom: 0, sari: 0, ceza: 0, sakat: 0, kond: 100, form: 6.5 });
       if (p.yas >= 35 && R() < 0.45 + (p.yas - 35) * 0.2) ayr.push([p, "futbolu bıraktı"]);
       else if (p.soz < S.sezonYil) { if (t.id !== S.takimId && R() < 0.85) p.soz = S.sezonYil + ri(1, 3); else ayr.push([p, "sözleşmesi bittiği için ayrıldı"]); }
@@ -552,14 +699,14 @@ function yeniSezon() {
     t.butce = butceHesap(t); t.bakiye += t.butce * 0.8;
     otoKadro(t);
   });
-  fiksturHazirla(); hedefBelirle();
+  S.guncel = false; fiksturHazirla(false); hedefBelirle();
   const ben = benim();
   haberEkle("Yönetim", `${S.sezonYil}/${S.sezonYil + 1} sezonu`, `${lig(ben.lig).ad}'de yönetimin beklentisi: <b>${hedefYazi(ben.hedef)}</b>. Transfer bütçesi: <b>${para(ben.bakiye)}</b>. Altyapıdan yeni oyuncular A takıma yükseldi.`);
   kaydet();
 }
 
 // ================= haber / kayıt =================
-function haberEkle(tur, baslik, metin) { S.haberler.unshift({ id: ++S.sonId, tur, baslik, metin, tarih: tarihYaz(haftaTarih(Math.min(S.hafta, SEZON_HAFTA - 1))), ok: false }); if (S.haberler.length > 70) S.haberler.length = 70; }
+function haberEkle(tur, baslik, metin) { S.haberler.unshift({ id: ++S.sonId, tur, baslik, metin, tarih: tarihYaz(haftaTarih(Math.min(S.hafta, SH() - 1))), ok: false }); if (S.haberler.length > 70) S.haberler.length = 70; }
 const DEPO = {
   yaz(v) { if (window.AndroidKayit) AndroidKayit.yaz(v); else localStorage.setItem(KAYIT, v); },
   oku() { return window.AndroidKayit ? AndroidKayit.oku() : localStorage.getItem(KAYIT); },
@@ -576,7 +723,7 @@ function yukle() { try { const k = DEPO.oku(); if (!k) return false; S = JSON.pa
 // =====================================================================
 // ARAYÜZ
 // =====================================================================
-const MENU = [["", "Takım"], ["haberler", "Gelen Kutusu"], ["kadro", "Kadro"], ["taktik", "Taktik"], ["fikstur", "Fikstür"], ["", "Yarışmalar"], ["tablo", "Puan Durumu"], ["sonuclar", "Sonuçlar"], ["istatistik", "İstatistikler"], ["", "Kulüp"], ["transfer", "Transfer"], ["kulup", "Kulüp & Yönetim"], ["takimlar", "Ülkeler & Kulüpler"], ["", ""], ["oyun", "Oyun Seçenekleri"]];
+const MENU = [["", "Takım"], ["haberler", "Gelen Kutusu"], ["kadro", "Kadro"], ["taktik", "Taktik"], ["antrenman", "Antrenman"], ["fikstur", "Fikstür"], ["", "Yarışmalar"], ["tablo", "Puan Durumu"], ["sonuclar", "Sonuçlar"], ["istatistik", "İstatistikler"], ["", "Kulüp"], ["transfer", "Transfer"], ["kulup", "Kulüp & Yönetim"], ["takimlar", "Ülkeler & Kulüpler"], ["", ""], ["oyun", "Oyun Seçenekleri"]];
 function menuCiz() {
   $("#menu").innerHTML = MENU.map(([k, ad]) => !k ? `<div class="grup">${ad}</div>` : `<a href="#" class="mb ${aktif.ekran === k ? "secili" : ""}" data-e="${k}">${ad}${k === "haberler" && S.haberler.some(h => !h.ok) ? ` (${S.haberler.filter(h => !h.ok).length})` : ""}</a>`).join("");
   $$("#menu .mb").forEach(a => a.onclick = e => { e.preventDefault(); git(a.dataset.e); $("#menu").classList.remove("acik"); });
@@ -618,7 +765,8 @@ function oyuncuTablo(liste, opt = {}) {
 }
 EKRAN.kadro = () => {
   const t = benim(), l = t.oyuncular.slice().sort((a, b) => MSIRA[grup(a)] - MSIRA[grup(b)] || b.guc - a.guc).map(p => [p, t]);
-  $("#ekran").innerHTML = takimBant(t, `Kadro · ${t.oyuncular.length} oyuncu · Ort. yaş ${(t.oyuncular.reduce((a, p) => a + p.yas, 0) / t.oyuncular.length).toFixed(1)}`) + panel("Oyuncular", oyuncuTablo(l)) + `<p class="soluk">Oyuncuya dokunarak profilini aç.</p>`;
+  const kir = []; OY.forEach(({ p, t: tt }) => { if (p.kiralik && p.kiralik.sahip === t.id) kir.push([p, tt]); });
+  $("#ekran").innerHTML = takimBant(t, `Kadro · ${t.oyuncular.length} oyuncu${kir.length ? ` (+${kir.length} kiralıkta)` : ""} · Ort. yaş ${(t.oyuncular.reduce((a, p) => a + p.yas, 0) / t.oyuncular.length).toFixed(1)}`) + panel("Oyuncular", oyuncuTablo(l)) + `<p class="soluk">Oyuncuya dokunarak profilini aç.</p>`;
   tikBagla();
 };
 EKRAN.oyuncu = id => {
@@ -631,40 +779,130 @@ EKRAN.oyuncu = id => {
   <div class="sira" style="align-items:stretch">
   <div class="kutu">${panel("Sözleşme", `Değer: <b>${para(deger(p))}</b><br>Maaş: ${para(p.maas)} / yıl<br>Sözleşme bitişi: Haziran ${p.soz}${p.satilik ? '<br><span class="sariY">Satış listesinde</span>' : ""}`)}</div>
   <div class="kutu">${panel("Durum", `Kondisyon <div class="bar"><i style="width:${p.kond}%"></i></div>Moral: ${moralYazi(p.moral)}<br>Form: ${p.form.toFixed(1)}<br>${durum(p) || '<span class="yesilY">Oynamaya hazır</span>'}`)}</div>
+  ${ben || (p.kiralik && p.kiralik.sahip === S.takimId) ? `<div class="kutu">${panel("Antrenman & Gelişim", `Gelişim: ${gelBar(p)} Bu sezon ${trend(p)}<br>${ben ? `Odak <select id="pOd">${Object.entries(ANT_ODAK).map(([k, x]) => `<option value="${k}" ${k === ((p.ant || {}).odak || "genel") ? "selected" : ""}>${x.ad}</option>`).join("")}</select> <select id="pYo">${Object.entries(ANT_YOG).map(([k, x]) => `<option value="${k}" ${k === ((p.ant || {}).yog || "normal") ? "selected" : ""}>${x.ad}</option>`).join("")}</select>` : `<span class="sariY">${esc(t.ad)} takımında kiralık</span>`}`)}</div>` : ""}
   <div class="kutu">${panel(`${S.sezonYil}/${String(S.sezonYil + 1).slice(2)} Sezonu`, `Maç: ${p.mac} · Gol: ${p.gol} · Asist: ${p.asist}<br>Ort. puan: ${p.mac ? (p.puanTop / p.mac).toFixed(2) : "-"}<br>Maçın adamı: ${p.mom} · Sarı kart: ${p.sari}`)}</div></div>
-  <div class="sira">${ben ? `<button id="bSat">${p.satilik ? "Satış listesinden çıkar" : "Satış listesine koy"}</button><button id="bSoz">Sözleşme uzat</button><button class="kirmizi" id="bSer">Serbest bırak</button>` : `<button class="sari" id="bTek">Transfer teklifi</button><button id="bTkp">${tk ? "Takipten çıkar" : "Takip listesine ekle"}</button>`}<button id="bGeri">Geri</button></div>`;
+  <div class="sira">${ben ? `<button id="bSat">${p.satilik ? "Satış listesinden çıkar" : "Satış listesine koy"}</button><button id="bSoz">Sözleşme uzat</button><button id="bKir">Kiralık gönder</button><button class="kirmizi" id="bSer">Serbest bırak</button>` : `${p.kiralik ? `<span class="sariY">Kiralık oyuncu${p.kiralik.sahip === S.takimId ? " (senin oyuncun)" : ""}</span>` : `<button class="sari" id="bTek">Transfer teklifi</button>`}<button id="bTkp">${tk ? "Takipten çıkar" : "Takip listesine ekle"}</button>`}<button id="bGeri">Geri</button></div>`;
   $("#bGeri").onclick = () => geri() || git("kadro");
   $("#pTk").onclick = e => { e.preventDefault(); git("takim", t.id); };
   if (ben) {
     $("#bSat").onclick = () => { p.satilik = !p.satilik; kaydet(); ciz(); };
-    $("#bSoz").onclick = () => {
-      const ym = +(Math.max(p.maas, deger(p) * 0.1) * 1.2).toFixed(2);
-      modal("Sözleşme uzatma", `<p>${esc(p.ad)}, 3 yıllık yeni sözleşme için yıllık <b>${para(ym)}</b> istiyor.</p><div class="sira"><button class="sari" id="mE">Kabul</button><button onclick="modalKapat()">Vazgeç</button></div>`);
-      $("#mE").onclick = () => { if (p.moral < 30 && R() < 0.6) return bilgi(`${esc(p.ad)} morali düşük olduğu için görüşmeyi reddetti.`); p.maas = ym; p.soz = S.sezonYil + 4; p.moral = kis(p.moral + 10, 0, 100); kaydet(); modalKapat(); ciz(); };
+    $("#pOd").onchange = e => { p.ant = { ...(p.ant || {}), odak: e.target.value }; kaydet(); };
+    $("#pYo").onchange = e => { p.ant = { ...(p.ant || {}), yog: e.target.value }; kaydet(); };
+    $("#bKir").onclick = () => {
+      if (!transferAcik()) return bilgi("Kiralık göndermek için transfer döneminin açık olması gerekir.");
+      const adaylar = S.takimlar.filter(x => x !== t && takimGucu(x) < takimGucu(t) + 1 && x.oyuncular.length < 33 && x.lig.slice(0, 2) === t.lig.slice(0, 2))
+        .map(x => { const ayni = x.oyuncular.filter(o => grup(o) === grup(p)).sort((a, b) => b.guc - a.guc); const sira = ayni.filter(o => o.guc > p.guc).length; return { x, sira }; })
+        .sort((a, b) => a.sira - b.sira || takimGucu(b.x) - takimGucu(a.x)).slice(0, 10);
+      modal(`${esc(p.ad)} kiralık`, `<p class="soluk">Oyuncunun forma şansı bulacağı kulüpler (mevkisinde ondan iyi oyuncu sayısı):</p><table>${adaylar.map(({ x, sira }) => `<tr class="tik" data-kir="${x.id}"><td>${esc(x.ad)}</td><td class="soluk">${esc(lig(x.lig).ad)}</td><td class="orta">${sira === 0 ? '<span class="yesilY">İlk 11</span>' : sira <= 2 ? "Rotasyon" : '<span class="sariY">Yedek</span>'}</td></tr>`).join("")}</table><div class="sira"><button onclick="modalKapat()">Vazgeç</button></div>`);
+      $$("[data-kir]").forEach(r => r.onclick = () => { kiralikGonder(p, takim(r.dataset.kir)); kaydet(); modalKapat(); git("antrenman"); });
     };
+    $("#bSoz").onclick = () => sozlesmeMuzakere(p, null);
     $("#bSer").onclick = () => {
       const tz = +(p.maas * Math.max(1, p.soz - S.sezonYil) * 0.5).toFixed(2);
       modal("Serbest bırak", `<p>${esc(p.ad)} serbest bırakılırsa ${para(tz)} tazminat ödenir.</p><div class="sira"><button class="kirmizi" id="mE">Serbest bırak</button><button onclick="modalKapat()">Vazgeç</button></div>`);
       $("#mE").onclick = () => { t.oyuncular = t.oyuncular.filter(x => x !== p); OY.delete(p.id); t.bakiye -= tz; kadroDuzelt(t); haberEkle("Kulüp", p.ad + " serbest bırakıldı", `Tazminat: ${para(tz)}.`); kaydet(); modalKapat(); git("kadro"); };
     };
   } else {
-    $("#bTek").onclick = () => teklifPenceresi(p, t);
+    if ($("#bTek")) $("#bTek").onclick = () => muzakere(p, t);
     $("#bTkp").onclick = () => { S.takip = tk ? S.takip.filter(x => x !== id) : S.takip.concat(id); kaydet(); ciz(); };
   }
 };
-function teklifPenceresi(p, t) {
-  const ben = benim(), v = deger(p);
-  modal(`${esc(p.ad)} için teklif`, `<p class="soluk">${esc(t.ad)} · Tahmini değer ${para(v)} · Bütçen ${para(ben.bakiye)}${transferAcik() ? "" : '<br><span class="kirmiziY">Transfer dönemi kapalı!</span>'}</p>
-  <p>Bonservis (milyon €)<br><input id="tM" type="number" step="0.1" min="0" value="${(v * 1.2).toFixed(1)}"></p><p>Yıllık maaş (milyon €)<br><input id="tW" type="number" step="0.05" min="0" value="${(p.maas * 1.25).toFixed(2)}"></p>
-  <div class="sira"><button class="sari" id="tG">Teklif gönder</button><button onclick="modalKapat()">Kapat</button></div><p id="tS"></p>`);
-  $("#tG").onclick = () => { const s = teklifYap(p.id, +$("#tM").value, +$("#tW").value); if (s === "TAMAM") { kaydet(); modal("Transfer tamamlandı", `<p>${esc(p.ad)} artık ${esc(ben.ad)} oyuncusu!</p><div class="sira"><button class="sari" onclick="modalKapat();git('kadro')">Kadroya git</button></div>`); } else $("#tS").innerHTML = `<span class="sariY">${s}</span>`; };
+// ---------- pazarlık ----------
+function muzakere(p, sahip) {
+  const ben = benim();
+  if (!transferAcik()) return bilgi("Transfer dönemi kapalı. Açık dönemler: 1-4. ve 19-22. haftalar.");
+  if (ben.oyuncular.length >= 36) return bilgi("Kadron dolu (en fazla 36 oyuncu).");
+  S.yasak = S.yasak || {};
+  if ((S.yasak[p.id] || -1) >= S.hafta) return bilgi(`${esc(sahip.ad)} bu oyuncu için şu an seninle görüşmek istemiyor. Birkaç hafta sonra tekrar dene.`);
+  const fark = takimGucu(sahip) - takimGucu(ben);
+  const istenen = +(deger(p) * onem(p, sahip) * (fark > 0 ? 1.15 : 1) * (p.satilik ? 0.85 : 1) * (0.94 + R() * 0.12)).toFixed(2);
+  const N = { sabir: 3, karsi: null, log: [`<span class="soluk">${esc(sahip.ad)} ile ${esc(p.ad)} için görüşme başladı. Piyasa değeri yaklaşık ${para(deger(p))}.${p.satilik ? " Oyuncu satış listesinde." : ""}</span>`] };
+  const ciz4 = () => {
+    modal(`Transfer pazarlığı · ${esc(p.ad)}`, `<div class="baslikBant"><span class="renk" style="background:linear-gradient(${sahip.r1} 60%,${sahip.r2} 60%)"></span><div class="bb"><div class="b1" style="font-size:14px">${esc(sahip.ad)} ile bonservis görüşmesi</div><div class="b2">Bütçen ${para(ben.bakiye)} · Kulübün sabrı: ${"●".repeat(kis(N.sabir, 0, 3))}${"○".repeat(3 - kis(N.sabir, 0, 3))}</div></div></div>
+    <div class="panel"><div class="pi" style="max-height:30vh;overflow-y:auto">${N.log.map(x => `<div style="padding:3px 0">${x}</div>`).join("")}</div></div>
+    ${N.sabir > 0 ? `<p>Bonservis teklifin (milyon €)<br><input id="mzT" type="number" step="0.1" min="0" value="${(N.karsi ? N.karsi * 0.95 : deger(p) * 0.9).toFixed(1)}"></p>
+    <div class="sira"><button class="sari" id="mzG">Teklif ver</button>${N.karsi ? `<button id="mzK">Karşı teklifi kabul et (${para(N.karsi)})</button>` : ""}<button onclick="modalKapat()">Vazgeç</button></div>` : `<div class="sira"><button onclick="modalKapat()">Kapat</button></div>`}`);
+    if (N.sabir <= 0) return;
+    $("#mzG").onclick = () => {
+      const x = +$("#mzT").value;
+      if (!(x > 0)) return;
+      if (x > ben.bakiye + 0.001) { N.log.push(`<span class="kirmiziY">Bütçen bu teklif için yetersiz (${para(ben.bakiye)}).</span>`); return ciz4(); }
+      N.log.push(`<b>Sen:</b> ${para(x)} teklif ettin.`);
+      if (x >= istenen || (N.karsi && x >= N.karsi)) { N.log.push(`<span class="yesilY"><b>${esc(sahip.ad)}:</b> Teklifinizi kabul ediyoruz.</span>`); return sozlesmeMuzakere(p, { sahip, bedel: x, log: N.log }); }
+      N.sabir--;
+      N.karsi = +Math.max(istenen * (1 + 0.05 * Math.max(0, N.sabir)), x * 1.03).toFixed(2);
+      if (x < istenen * 0.45) N.log.push(`<span class="kirmiziY"><b>${esc(sahip.ad)}:</b> Bu ciddi bir teklif değil. Oyuncumuz için en az <b>${para(N.karsi)}</b> bekliyoruz.</span>`);
+      else N.log.push(`<b>${esc(sahip.ad)}:</b> ${x >= istenen * 0.85 ? "Yaklaştık ama" : "Bu rakam bize yetmez."} Oyuncumuz için <b>${para(N.karsi)}</b> istiyoruz.`);
+      if (N.sabir <= 0) { S.yasak[p.id] = S.hafta + 3; N.log.push(`<span class="kirmiziY">${esc(sahip.ad)} görüşmeleri kesti. Birkaç hafta bu oyuncu için teklif kabul etmeyecekler.</span>`); kaydet(); }
+      ciz4();
+    };
+    if ($("#mzK")) $("#mzK").onclick = () => { if (N.karsi > ben.bakiye) { N.log.push(`<span class="kirmiziY">Bütçen yetersiz.</span>`); return ciz4(); } N.log.push(`<span class="yesilY">Karşı teklifi kabul ettin: ${para(N.karsi)}.</span>`); sozlesmeMuzakere(p, { sahip, bedel: N.karsi, log: N.log }); };
+  };
+  ciz4();
 }
-
+function sozlesmeMuzakere(p, tr) {
+  // tr null ise kendi oyuncumuzla sözleşme uzatma
+  const ben = benim(), fark = tr ? takimGucu(tr.sahip) - takimGucu(ben) : 0;
+  const istekMaas = +(tr ? p.maas * (1.12 + Math.max(0, fark) * 0.04) : Math.max(p.maas, deger(p) * 0.09) * 1.15) * (0.95 + R() * 0.1);
+  const tercihYil = p.yas <= 26 ? 4 : p.yas <= 30 ? 3 : p.yas <= 32 ? 2 : 1;
+  const N = { sabir: 3, karsi: null, log: (tr ? tr.log : []).concat([`<span class="soluk">${esc(p.ad)} ve menajeriyle ${tr ? "kişisel şartlar" : "yeni sözleşme"} görüşülüyor. Şu anki maaşı ${para(p.maas)}/yıl, ${tercihYil} yıllık sözleşme istiyor.</span>`]) };
+  if (tr && fark >= 7 && R() < 0.5) N.red = true;
+  if (!tr && p.moral < 30 && R() < 0.6) N.red = true;
+  if (N.red) N.log.push(`<span class="kirmiziY"><b>${esc(p.ad)}:</b> ${tr ? "Daha büyük bir kulüpte oynuyorum, şu an ayrılmayı düşünmüyorum." : "Şu an yeni sözleşme konuşmak istemiyorum."}</span>`);
+  const ciz5 = () => {
+    const bitti = N.red || N.sabir <= 0;
+    modal(`Sözleşme pazarlığı · ${esc(p.ad)}`, `<div class="panel"><div class="pi" style="max-height:30vh;overflow-y:auto">${N.log.map(x => `<div style="padding:3px 0">${x}</div>`).join("")}</div></div>
+    ${bitti ? `<div class="sira"><button onclick="modalKapat()">Kapat</button></div>` : `<p class="soluk">Oyuncunun sabrı: ${"●".repeat(kis(N.sabir, 0, 3))}${"○".repeat(3 - kis(N.sabir, 0, 3))}${tr ? ` · Bonservis: ${para(tr.bedel)} · Bütçe: ${para(ben.bakiye)}` : ""}</p>
+    <div class="sira"><label class="etk">Yıllık maaş (M€)<input id="szM" type="number" step="0.05" min="0" value="${(N.karsi ? N.karsi.m : istekMaas * 0.9).toFixed(2)}" style="width:110px"></label>
+    <label class="etk">Süre (yıl)<select id="szY">${[1, 2, 3, 4, 5].map(y => `<option ${y === (N.karsi ? N.karsi.y : tercihYil) ? "selected" : ""}>${y}</option>`).join("")}</select></label>
+    <label class="etk">İmza parası (M€)<input id="szI" type="number" step="0.05" min="0" value="0" style="width:100px"></label></div>
+    <div class="sira"><button class="sari" id="szG">Teklif et</button>${N.karsi ? `<button id="szK">İsteği kabul et (${para(N.karsi.m)}/yıl, ${N.karsi.y} yıl)</button>` : ""}<button onclick="modalKapat()">Vazgeç</button></div>`}`);
+    if (bitti) return;
+    const dene = (m, y, im) => {
+      if (tr && tr.bedel + im > ben.bakiye + 0.001) { N.log.push(`<span class="kirmiziY">Bütçen bonservis + imza parası için yetmiyor.</span>`); return ciz5(); }
+      if (!tr && im > ben.bakiye + 0.001) { N.log.push(`<span class="kirmiziY">Bütçen imza parası için yetmiyor.</span>`); return ciz5(); }
+      N.log.push(`<b>Sen:</b> ${para(m)}/yıl, ${y} yıl${im ? `, ${para(im)} imza parası` : ""}.`);
+      const etkin = m + im / y - Math.abs(y - tercihYil) * istekMaas * 0.05;
+      if (etkin >= istekMaas * 0.97) {
+        N.log.push(`<span class="yesilY"><b>${esc(p.ad)}:</b> Anlaştık!</span>`);
+        if (tr) { transferEt(p, tr.sahip, ben, tr.bedel, m); ben.bakiye -= im; p.soz = S.sezonYil + y; }
+        else { p.maas = +m.toFixed(2); p.soz = S.sezonYil + y; ben.bakiye -= im; p.moral = kis(p.moral + 10, 0, 100); }
+        kaydet();
+        modal("Anlaşma tamam", `<p>${N.log.slice(-2).join("<br>")}</p><p>${tr ? `${esc(p.ad)} artık ${esc(ben.ad)} oyuncusu! Sözleşme: Haziran ${p.soz}.` : `${esc(p.ad)} ile sözleşme Haziran ${p.soz}'e kadar uzatıldı.`}</p><div class="sira"><button class="sari" onclick="modalKapat();git('${tr ? "kadro" : "oyuncu"}', ${p.id})">Tamam</button></div>`);
+        if (aktif.ekran === "oyuncu" && !tr) ciz();
+        return;
+      }
+      N.sabir--;
+      if (N.sabir <= 0) { N.log.push(`<span class="kirmiziY"><b>${esc(p.ad)}:</b> Anlaşamadık. Görüşmeyi bitiriyorum.</span>`); if (tr) { S.yasak = S.yasak || {}; S.yasak[p.id] = S.hafta + 3; } else p.moral = kis(p.moral - 8, 5, 100); return ciz5(); }
+      N.karsi = { m: +(istekMaas * (1 + 0.03 * (2 - N.sabir))).toFixed(2), y: tercihYil };
+      N.log.push(`<b>${esc(p.ad)}:</b> ${etkin < istekMaas * 0.75 ? "Bu teklif beni ciddiye almadığınızı gösteriyor. " : ""}Yıllık <b>${para(N.karsi.m)}</b> ve <b>${N.karsi.y} yıl</b> istiyorum.`);
+      ciz5();
+    };
+    $("#szG").onclick = () => dene(+$("#szM").value || 0, +$("#szY").value, +$("#szI").value || 0);
+    if ($("#szK")) $("#szK").onclick = () => dene(N.karsi.m, N.karsi.y, 0);
+  };
+  ciz5();
+}
+function satisPazarligi(tk) {
+  const p = oy(tk.pid), al = takim(tk.al); if (!p) return;
+  if (!tk.max) tk.max = +(tk.miktar * (1.08 + R() * 0.32)).toFixed(2);
+  modal(`Satış pazarlığı · ${esc(p.ad)}`, `<p>${esc(al.ad)} şu an <b>${para(tk.miktar)}</b> teklif ediyor. Değer: ${para(deger(p))}.</p>${tk.son ? `<p class="sariY">Kulüp bunun son teklifi olduğunu söyledi.</p>` : ""}
+  <p>İstediğin bedel (milyon €)<br><input id="spT" type="number" step="0.1" value="${(tk.miktar * 1.25).toFixed(1)}"></p><div class="sira"><button class="sari" id="spG">Karşı teklif yap</button><button onclick="modalKapat()">Vazgeç</button></div><p id="spS"></p>`);
+  $("#spG").onclick = () => {
+    const x = +$("#spT").value; if (!(x > 0)) return;
+    if (x <= tk.max) { tk.miktar = +x.toFixed(2); kaydet(); teklifYanit(tk.id, true); kaydet(); modal("Satış tamam", `<p>${esc(al.ad)} istediğin ${para(x)} bedeli kabul etti. ${esc(p.ad)} satıldı.</p><div class="sira"><button class="sari" onclick="modalKapat();ciz()">Tamam</button></div>`); return; }
+    if (!tk.son && x <= tk.max * 1.2) { tk.miktar = tk.max; tk.son = true; kaydet(); $("#spS").innerHTML = `<span class="sariY">${esc(al.ad)}: "En fazla ${para(tk.max)} verebiliriz, bu son teklifimiz."</span>`; return; }
+    S.teklifler = S.teklifler.filter(x => x.id !== tk.id); kaydet();
+    modal("Görüşme bitti", `<p>${esc(al.ad)} istediğin rakamı çok yüksek buldu ve teklifini geri çekti.</p><div class="sira"><button onclick="modalKapat();ciz()">Tamam</button></div>`);
+  };
+}
 // ---------- taktik editörü (CM tarzı serbest yerleşim) ----------
 function taktikEditor(kap, ctx) {
   // ctx: {t, poz, ilk, yedek, macta, T (maç tarafı), sonra()}
   let secili = null;
   const t = ctx.t;
+  if (!ctx.tal) ctx.tal = [];
+  for (let i = 0; i < 11; i++) if (!ctx.tal[i]) ctx.tal[i] = [];
   const ciz2 = () => {
     const roller = ctx.poz.map((x, i) => rolBul(x, i));
     const presetAd = Object.keys(PRESET).find(k => PRESET[k].every((x, i) => Math.abs(x[0] - ctx.poz[i][0]) < 0.02 && Math.abs(x[1] - ctx.poz[i][1]) < 0.02)) || "Özel";
@@ -674,21 +912,39 @@ function taktikEditor(kap, ctx) {
     const daire = (id, i) => {
       if (!id || ctx.poz[i][1] < 0) return "";
       const p = oy(id), r = roller[i], u = uyum(p, r), c = i === 0 ? "#e0a91c" : t.r1, yc = lum(c) > 150 ? "#13245a" : "#fff";
-      return `<div class="oyc ${secili === "s" + i ? "sec" : ""} ${u < 0.9 ? "uyari" : ""}" data-k="s${i}" style="left:${ctx.poz[i][0] * 100}%;top:${(1 - ctx.poz[i][1]) * 100}%"><div class="dz" style="background:${c};color:${yc}">${p.no || i + 1}</div><div class="ad">${esc(soyad(p.ad))}</div><div class="rl">${ROL_AD[r]}${u < 0.9 ? " !" : ""}</div></div>`;
+      return `<div class="oyc ${secili === "s" + i ? "sec" : ""} ${u < 0.9 ? "uyari" : ""}" data-k="s${i}" style="left:${ctx.poz[i][0] * 100}%;top:${(1 - ctx.poz[i][1]) * 100}%"><div class="dz" style="background:${c};color:${yc}">${p.no || i + 1}</div><div class="ad">${esc(soyad(p.ad))}</div><div class="rl">${ROL_AD[r]}${u < 0.9 ? " !" : ""} ${ctx.tal[i].map(k => TALIMAT[k].ik).join("")}</div></div>`;
     };
-    const sat = (p, k, et, ek) => `<tr class="tik ${secili === k ? "secim" : ""}" data-k="${k}"><td>${et}</td><td>${esc(p.ad)}</td><td>${mevEt(p)}</td><td class="sariY" style="font-size:11px">${yildiz(p.guc)}</td><td class="orta">${Math.round(p.kond)}%</td><td>${ek || durum(p)}</td></tr>`;
+    const sat = (p, k, et, ek) => `<tr class="tik ${secili === k ? "secim" : ""}" data-k="${k}"><td>${et}</td><td>${esc(p.ad)}${k[0] === "s" ? ` <span class="sariY">${ctx.tal[+k.slice(1)].map(x => TALIMAT[x].ik).join(" ")}</span>` : ""}</td><td>${mevEt(p)}</td><td class="sariY" style="font-size:11px">${yildiz(p.guc)}</td><td class="orta">${Math.round(p.kond)}%</td><td>${ek || durum(p)}</td></tr>`;
     const yd = ctx.yedek.map(oy).filter(Boolean);
-    kap.innerHTML = `<div class="sira"><label class="etk">Diziliş${sel("eDiz", Object.keys(PRESET).concat(presetAd === "Özel" ? ["Özel"] : []), presetAd)}</label><label class="etk">Oyun anlayışı${sel("eMen", Object.keys(MENTALITE), ayar.men)}</label><label class="etk">Pres${sel("ePres", Object.keys(PRES), ayar.pres)}</label><label class="etk">Tempo${sel("eTem", Object.keys(TEMPO), ayar.tempo || "Normal")}</label>${ctx.macta ? `<span class="soluk">Değişiklik ${ctx.T.degis}/5</span>` : `<button id="eOto">Otomatik kadro</button>`}</div>
+    const si = secili && secili[0] === "s" ? +secili.slice(1) : -1, sp = si > 0 && ctx.ilk[si] ? oy(ctx.ilk[si]) : null;
+    const talPanel = sp ? `<div class="panel" style="margin-top:6px"><div class="pb">Talimatlar · ${esc(sp.ad)} (${ROL_AD[roller[si]]})</div><div class="pi"><div class="talIzgara">${Object.entries(TALIMAT).map(([k, v]) => `<label class="talK ${ctx.tal[si].includes(k) ? "acik" : ""}"><input type="checkbox" data-tal="${k}" ${ctx.tal[si].includes(k) ? "checked" : ""}> <b>${v.ik}</b> ${v.ad}</label>`).join("")}</div><p class="soluk" style="margin:4px 0 0">Talimatlar mevkiye bağlıdır; oyuncu değişse de bu mevkide kalır. Başka oyuncuyla yer değiştirmek için listeden ikinci oyuncuya dokun.</p></div></div>` : `<p class="soluk" style="margin:6px 0">Talimat vermek için sahadaki bir oyuncuya dokun.</p>`;
+    if (!ayar.ekip) ayar.ekip = [];
+    const ekipHtml = `<div class="panel"><div class="pb">Takım anlayışı</div><div class="pi"><div class="talIzgara">${Object.entries(EKIP).map(([k, v]) => `<label class="talK ${ayar.ekip.includes(k) ? "acik" : ""}" title="${esc(v.acik)}"><input type="checkbox" data-ekip="${k}" ${ayar.ekip.includes(k) ? "checked" : ""}> <b>${v.ik}</b> ${v.ad}</label>`).join("")}</div><p class="soluk" style="margin:4px 0 0;font-size:12px" id="ekipAcik">${ayar.ekip.map(k => `<b>${EKIP[k].ad}:</b> ${EKIP[k].acik}`).join("<br>") || "Takımın oyun anlayışını seç. (Önde bas ↔ Geride karşıla, Kısa pas ↔ Uzun top birlikte seçilemez.)"}</p></div></div>`;
+    kap.innerHTML = ekipHtml + `<div class="sira"><label class="etk">Diziliş${sel("eDiz", Object.keys(PRESET).concat(presetAd === "Özel" ? ["Özel"] : []), presetAd)}</label><label class="etk">Oyun anlayışı${sel("eMen", Object.keys(MENTALITE), ayar.men)}</label><label class="etk">Pres${sel("ePres", Object.keys(PRES), ayar.pres)}</label><label class="etk">Tempo${sel("eTem", Object.keys(TEMPO), ayar.tempo || "Normal")}</label>${ctx.macta ? `<span class="soluk">Değişiklik ${ctx.T.degis}/5</span>` : `<button id="eOto">Otomatik kadro</button>`}<button id="eTal">Önerilen talimatlar</button><button id="eTalSil">Talimatları temizle</button></div>
     <p class="soluk" style="margin:2px 0 6px">Oyuncuyu sürükleyerek yerini değiştir. Değişiklik için önce bir oyuncuya, sonra diğerine dokun. Kırmızı isim ve "!" = oyuncu mevkisi dışında.</p>
-    <div class="tdzn"><div class="tsol"><div class="tsaha" id="eSaha"><div class="cz orta"></div><div class="cz cember"></div><div class="cz ceza1"></div><div class="cz ceza2"></div><div class="cz kale1"></div><div class="cz kale2"></div>${ctx.ilk.map(daire).join("")}</div></div>
+    <div class="tdzn"><div class="tsol"><div class="tsaha" id="eSaha"><div class="cz orta"></div><div class="cz cember"></div><div class="cz ceza1"></div><div class="cz ceza2"></div><div class="cz kale1"></div><div class="cz kale2"></div>${ctx.ilk.map(daire).join("")}</div>${talPanel}</div>
     <div class="tsag"><div class="panel"><div class="pb">İlk 11</div><table>${ctx.ilk.map((id, i) => id ? sat(oy(id), "s" + i, ROL_AD[roller[i]]) : `<tr><td>${ROL_AD[roller[i]]}</td><td class="kirmiziY" colspan="5">${ctx.macta && ctx.T.atilan.has(i) ? "Kırmızı kart" : "Boş"}</td></tr>`).join("")}</table></div>
     <div class="panel"><div class="pb">Yedekler (${yd.length})</div><table>${yd.map((p, j) => sat(p, "y" + p.id, "Y" + (j + 1), ctx.macta && ctx.T.cikan.has(p.id) ? "Oyundan çıktı" : "")).join("") || "<tr><td class='soluk'>Yedek yok</td></tr>"}</table></div>
     ${ctx.macta ? "" : `<div class="panel"><div class="pb">Kadro dışı (${disari.length})</div><table>${disari.map(p => sat(p, "d" + p.id, "")).join("")}</table></div>`}</div></div>`;
-    $("#eDiz").onchange = e => { if (e.target.value !== "Özel") { presetUygula(ctx.poz, ctx.ilk, e.target.value); if (!ctx.macta) t.taktik.diz = e.target.value; degisti(); } };
+    $$("[data-ekip]").forEach(c => c.onchange = () => {
+      const k = c.dataset.ekip, l = ayar.ekip;
+      if (c.checked) { if (!l.includes(k)) l.push(k); const ck = EKIP[k].cakisma; if (ck && l.includes(ck)) l.splice(l.indexOf(ck), 1); }
+      else if (l.includes(k)) l.splice(l.indexOf(k), 1);
+      degisti();
+    });
+    $$("[data-tal]").forEach(c => c.onchange = () => {
+      const k = c.dataset.tal, l = ctx.tal[si];
+      if (c.checked) { if (!l.includes(k)) l.push(k); const ck = TALIMAT[k].cakisma; if (ck && l.includes(ck)) l.splice(l.indexOf(ck), 1); }
+      else if (l.includes(k)) l.splice(l.indexOf(k), 1);
+      degisti();
+    });
+    $("#eTal").onclick = () => { const y = talHesap(ctx.ilk, ctx.poz); for (let i = 0; i < 11; i++) ctx.tal[i] = y[i] || []; degisti(); };
+    $("#eTalSil").onclick = () => { for (let i = 0; i < 11; i++) ctx.tal[i] = []; degisti(); };
+    $("#eDiz").onchange = e => { if (e.target.value !== "Özel") { presetUygula(ctx.poz, ctx.ilk, e.target.value, ctx.tal); if (!ctx.macta) t.taktik.diz = e.target.value; degisti(); } };
     $("#eMen").onchange = e => { ayar.men = e.target.value; degisti(); };
     $("#ePres").onchange = e => { ayar.pres = e.target.value; degisti(); };
     $("#eTem").onchange = e => { ayar.tempo = e.target.value; degisti(); };
-    if (!ctx.macta) $("#eOto").onclick = () => { otoKadro(t); ctx.ilk = t.taktik.ilk; ctx.yedek = t.taktik.yedek; degisti(); };
+    if (!ctx.macta) $("#eOto").onclick = () => { otoKadro(t); ctx.ilk = t.taktik.ilk; ctx.yedek = t.taktik.yedek; const y = talHesap(ctx.ilk, ctx.poz); for (let i = 0; i < 11; i++) ctx.tal[i] = y[i] || []; degisti(); };
     $$("tr[data-k]").forEach(el => el.onclick = () => dokun(el.dataset.k));
     // sürükle
     const sh = $("#eSaha");
@@ -707,7 +963,7 @@ function taktikEditor(kap, ctx) {
       };
     });
   };
-  const degisti = () => { if (!ctx.macta) { t.taktik.poz = ctx.poz; t.taktik.ilk = ctx.ilk; t.taktik.yedek = ctx.yedek; kaydet(); } if (ctx.sonra) ctx.sonra(); ciz2(); };
+  const degisti = () => { if (!ctx.macta) { t.taktik.poz = ctx.poz; t.taktik.ilk = ctx.ilk; t.taktik.yedek = ctx.yedek; t.taktik.tal = ctx.tal; kaydet(); } if (ctx.sonra) ctx.sonra(); ciz2(); };
   const idAl = k => k[0] === "s" ? ctx.ilk[+k.slice(1)] : +k.slice(1);
   const dokun = k => {
     if (!secili) { secili = k; return ciz2(); }
@@ -739,7 +995,25 @@ function taktikEditor(kap, ctx) {
 EKRAN.taktik = () => {
   const t = benim(); kadroDuzelt(t);
   $("#ekran").innerHTML = `<h2>Taktik</h2><div id="tEd"></div>`;
-  taktikEditor($("#tEd"), { t, poz: t.taktik.poz, ilk: t.taktik.ilk, yedek: t.taktik.yedek, macta: false });
+  if (!t.taktik.tal) t.taktik.tal = [];
+  taktikEditor($("#tEd"), { t, poz: t.taktik.poz, ilk: t.taktik.ilk, yedek: t.taktik.yedek, tal: t.taktik.tal, macta: false });
+};
+
+// ---------- antrenman ----------
+function gelBar(p) { const v = kis(p.gp || 0, -1, 1); return `<div class="bar" style="width:70px;display:inline-block;vertical-align:middle"><i style="width:${Math.abs(v) * 100}%;background:${v >= 0 ? "linear-gradient(#9af59a,#2ea52e)" : "linear-gradient(#ff9b9b,#c83a3a)"}"></i></div>`; }
+function trend(p) { const s = p.sezonGel || 0; return s > 0 ? `<span class="yesilY">▲${s}</span>` : s < 0 ? `<span class="kirmiziY">▼${-s}</span>` : `<span class="soluk">–</span>`; }
+EKRAN.antrenman = () => {
+  const t = benim(), l = t.oyuncular.slice().sort((a, b) => MSIRA[grup(a)] - MSIRA[grup(b)] || b.guc - a.guc);
+  const sel = (cls, obj, v, id) => `<select class="${cls}" data-id="${id}">${Object.entries(obj).map(([k, x]) => `<option value="${k}" ${k === v ? "selected" : ""}>${x.ad}</option>`).join("")}</select>`;
+  const kir = []; OY.forEach(({ p, t: tt }) => { if (p.kiralik && p.kiralik.sahip === t.id) kir.push([p, tt]); });
+  $("#ekran").innerHTML = takimBant(t, "Antrenman · bireysel gelişim") + panel("Nasıl çalışır?", `<span class="soluk">Oyuncular her hafta yaşlarına, potansiyellerine, antrenman yoğunluğuna ve <b>maç oynayıp oynamadıklarına</b> göre gelişir. Gelişim çubuğu dolunca yetenek 1 artar ve odaklanılan özellikler yükselir. Genç oyuncular en hızlı gelişir; 30 yaş üstünde düşüş başlar (yoğun antrenman yavaşlatır). Yoğun antrenman kondisyonu düşürür ve sakatlık riskini artırır. Forma bulamayan gençleri kiralık göndermek gelişimi hızlandırır.</span>`)
+  + panel("Takım geneli", `<div class="sira">${sel("tumOdak", ANT_ODAK, "genel", "")}${sel("tumYog", ANT_YOG, "normal", "")}<button id="tumUyg">Herkese uygula</button></div>`)
+  + panel("Bireysel antrenman", `<table>${l.map(p => `<tr><td><div class="tik" data-p="${p.id}">${mevEt(p)} <b>${esc(p.ad)}</b> <span class="soluk">${p.yas} yaş</span></div><div style="margin-top:3px"><span class="sariY">${yildiz(p.guc)}</span> <span class="soluk" style="font-size:11px">pot. ${yildiz(p.pot)}</span> · ${gelBar(p)} ${trend(p)}</div></td><td class="sag" style="width:46%">${sel("aOdak", ANT_ODAK, (p.ant || {}).odak || "genel", p.id)}<br>${sel("aYog", ANT_YOG, (p.ant || {}).yog || "normal", p.id)}</td></tr>`).join("")}</table>`)
+  + (kir.length ? panel("Kiralıktaki oyuncular", `<table>${kir.map(([p, tt]) => `<tr class="tik" data-p="${p.id}"><td>${esc(p.ad)}</td><td>${esc(tt.ad)}</td><td class="orta">${p.mac} maç, ${p.gol} gol</td><td>${gelBar(p)} ${trend(p)}</td></tr>`).join("")}</table>`) : "");
+  $$(".aOdak").forEach(s => s.onchange = () => { const p = oy(+s.dataset.id); p.ant = { ...(p.ant || {}), odak: s.value }; kaydet(); });
+  $$(".aYog").forEach(s => s.onchange = () => { const p = oy(+s.dataset.id); p.ant = { ...(p.ant || {}), yog: s.value }; kaydet(); });
+  $("#tumUyg").onclick = () => { const o = $(".tumOdak").value, y = $(".tumYog").value; t.oyuncular.forEach(p => { p.ant = { odak: o === "genel" && grup(p) === "K" ? "kaleci" : o, yog: y }; }); kaydet(); ciz(); };
+  $$("div[data-p], tr[data-p]").forEach(r => r.onclick = () => git("oyuncu", +r.dataset.p));
 };
 
 // ---------- fikstür / tablo / sonuç / istatistik ----------
@@ -751,6 +1025,7 @@ EKRAN.fikstur = () => {
   const sat = l.fikstur.map((h, i) => {
     const m = h.find(x => x.ev === t.id || x.dep === t.id), d = haftaTarih(i), tr = `${d.getDate()} ${AYLAR[d.getMonth()].slice(0, 3)}`;
     if (!m) return `<tr class="soluk"><td>${i + 1}</td><td>${tr}</td><td></td><td>Bay</td><td></td></tr>`;
+    if (m.gecti) return `<tr class="soluk"><td>${i + 1}</td><td>${tr}</td><td>${m.ev === t.id ? "E" : "D"}</td><td>${esc(takim(m.ev === t.id ? m.dep : m.ev).ad)}</td><td class="orta">oynandı</td></tr>`;
     const ev = m.ev === t.id, rk = takim(ev ? m.dep : m.ev); let sk = "", c = "";
     if (m.s) { const [a, b] = ev ? m.s : [m.s[1], m.s[0]]; sk = `${m.s[0]} - ${m.s[1]}`; c = a > b ? "yesilY" : a < b ? "kirmiziY" : "sariY"; }
     return `<tr class="tik ${i === S.hafta ? "ben" : ""}" data-h="${i}"><td>${i + 1}</td><td>${tr}</td><td>${ev ? "E" : "D"}</td><td>${esc(rk.ad)}</td><td class="orta ${c}"><b>${sk}</b></td></tr>`;
@@ -760,7 +1035,7 @@ EKRAN.fikstur = () => {
 };
 function haftaPenceresi(lid, h) {
   const l = lig(lid);
-  const sat = l.fikstur[h].map(m => `<tr class="${m.ev === S.takimId || m.dep === S.takimId ? "ben" : ""}"><td>${esc(takim(m.ev).ad)}</td><td class="orta"><b>${m.s ? m.s[0] + " - " + m.s[1] : "v"}</b></td><td class="sag">${esc(takim(m.dep).ad)}</td></tr>${m.g && (m.g.ev.length || m.g.dep.length) ? `<tr><td class="soluk" style="font-size:11px">${m.g.ev.join(", ")}</td><td></td><td class="soluk sag" style="font-size:11px">${m.g.dep.join(", ")}</td></tr>` : ""}`).join("");
+  const sat = l.fikstur[h].map(m => `<tr class="${m.ev === S.takimId || m.dep === S.takimId ? "ben" : ""}"><td>${esc(takim(m.ev).ad)}</td><td class="orta"><b>${m.s ? m.s[0] + " - " + m.s[1] : m.gecti ? "oyn." : "v"}</b></td><td class="sag">${esc(takim(m.dep).ad)}</td></tr>${m.g && (m.g.ev.length || m.g.dep.length) ? `<tr><td class="soluk" style="font-size:11px">${m.g.ev.join(", ")}</td><td></td><td class="soluk sag" style="font-size:11px">${m.g.dep.join(", ")}</td></tr>` : ""}`).join("");
   modal(`${esc(l.ad)} · ${h + 1}. Hafta`, `<table>${sat || "<tr><td>Bu hafta maç yok</td></tr>"}</table><div class="sira"><button onclick="modalKapat()">Kapat</button></div>`);
 }
 function tabloHtml(lid, kisa) {
@@ -776,10 +1051,10 @@ EKRAN.tablo = () => {
   ligBagla(); tikBagla();
 };
 EKRAN.sonuclar = () => {
-  const l = secLig || benim().lig, L = lig(l), h = Math.min(S.hafta, SEZON_HAFTA - 1), son = L.fikstur.slice(0, h + 1).map((x, i) => [x, i]).filter(([x]) => x.some(m => m.s)).pop();
+  const l = secLig || benim().lig, L = lig(l), h = Math.min(S.hafta, SH() - 1), son = L.fikstur.slice(0, h + 1).map((x, i) => [x, i]).filter(([x]) => x.some(m => m.s)).pop();
   const goster = son ? son[1] : 0;
   $("#ekran").innerHTML = `<h2>Sonuçlar</h2>${ligSecici()}<div class="sira"><select id="sH">${L.fikstur.map((x, i) => `<option value="${i}" ${i === goster ? "selected" : ""}>${i + 1}. hafta${x.length ? "" : " (maç yok)"}</option>`).join("")}</select></div><div id="sS"></div>`;
-  const doldur = hh => { $("#sS").innerHTML = panel(`${esc(L.ad)} · ${hh + 1}. hafta`, `<table>${L.fikstur[hh].map(m => `<tr class="${m.ev === S.takimId || m.dep === S.takimId ? "ben" : ""}"><td>${esc(takim(m.ev).ad)}</td><td class="orta"><b>${m.s ? m.s[0] + " - " + m.s[1] : "v"}</b></td><td class="sag">${esc(takim(m.dep).ad)}</td></tr>${m.g && (m.g.ev.length || m.g.dep.length) ? `<tr><td class="soluk" style="font-size:11px">${m.g.ev.join(", ")}</td><td></td><td class="soluk sag" style="font-size:11px">${m.g.dep.join(", ")}</td></tr>` : ""}`).join("") || "<tr><td>Maç yok</td></tr>"}</table>`); };
+  const doldur = hh => { $("#sS").innerHTML = panel(`${esc(L.ad)} · ${hh + 1}. hafta`, `<table>${L.fikstur[hh].map(m => `<tr class="${m.ev === S.takimId || m.dep === S.takimId ? "ben" : ""}"><td>${esc(takim(m.ev).ad)}</td><td class="orta"><b>${m.s ? m.s[0] + " - " + m.s[1] : m.gecti ? "oyn." : "v"}</b></td><td class="sag">${esc(takim(m.dep).ad)}</td></tr>${m.g && (m.g.ev.length || m.g.dep.length) ? `<tr><td class="soluk" style="font-size:11px">${m.g.ev.join(", ")}</td><td></td><td class="soluk sag" style="font-size:11px">${m.g.dep.join(", ")}</td></tr>` : ""}`).join("") || "<tr><td>Maç yok</td></tr>"}</table>`); };
   $("#sH").onchange = e => doldur(+e.target.value); doldur(goster); ligBagla();
 };
 EKRAN.istatistik = () => {
@@ -799,12 +1074,13 @@ EKRAN.transfer = () => {
   const ben = benim(), tek = S.teklifler.filter(x => oyTakim(x.pid) === ben);
   const sel = (id, l, v) => `<select id="${id}">${l.map(([k, a]) => `<option value="${k}" ${k === v ? "selected" : ""}>${a}</option>`).join("")}</select>`;
   let h = `<h2>Transfer</h2>${panel("Durum", `${transferAcik() ? '<b class="yesilY">Transfer dönemi açık</b>' : '<b class="kirmiziY">Transfer dönemi kapalı</b> (açık: 1-4. ve 19-22. haftalar)'} · Bütçe: <b>${para(ben.bakiye)}</b> · Kadro: ${ben.oyuncular.length}/36`)}`;
-  if (tek.length) h += panel("Gelen Teklifler", `<table>${tek.map(x => { const p = oy(x.pid); return `<tr><td>${esc(p.ad)}<br><span class="soluk">${esc(takim(x.al).ad)}</span></td><td class="sag">${para(x.miktar)}</td><td class="sag"><button class="kucuk sari" data-ka="${x.id}">Kabul</button> <button class="kucuk" data-re="${x.id}">Ret</button></td></tr>`; }).join("")}</table>`);
+  if (tek.length) h += panel("Gelen Teklifler", `<table>${tek.map(x => { const p = oy(x.pid); return `<tr><td>${esc(p.ad)}<br><span class="soluk">${esc(takim(x.al).ad)}</span></td><td class="sag">${para(x.miktar)}</td><td class="sag"><button class="kucuk sari" data-ka="${x.id}">Kabul</button> <button class="kucuk" data-pz="${x.id}">Pazarlık</button> <button class="kucuk" data-re="${x.id}">Ret</button></td></tr>`; }).join("")}</table>`);
   if (S.takip.length) h += panel("Takip Listesi", oyuncuTablo(S.takip.filter(id => OY.has(id)).map(id => [oy(id), oyTakim(id)]), { takim: true, transfer: true }));
   h += panel("Oyuncu Ara", `<div class="sira"><input id="aAd" placeholder="İsim" value="${esc(arama.ad)}" style="flex:2;min-width:120px">${sel("aLig", [["", "Tüm ligler"]].concat(S.ligler.map(l => [l.id, l.ad])), arama.lig)}${sel("aMev", [["", "Tüm mevkiler"], ["K", "Kaleci"], ["D", "Defans"], ["OS", "Orta saha"], ["F", "Forvet"]], arama.mev)}${sel("aYas", [["", "Her yaş"], ["21", "21 ve altı"], ["24", "24 ve altı"], ["29", "29 ve altı"]], arama.yas)}${sel("aDeg", [["", "Her değer"], ["1", "€1M altı"], ["5", "€5M altı"], ["15", "€15M altı"], ["40", "€40M altı"]], arama.deger)}${sel("aGuc", [["", "Her yetenek"], ["65", "★★½ ve üstü"], ["72", "★★★ ve üstü"], ["78", "★★★★ ve üstü"], ["83", "★★★★½ ve üstü"]], arama.guc)}<button class="sari" id="aB">Ara</button></div><div id="aS"></div>`);
   $("#ekran").innerHTML = h;
   $$("[data-ka]").forEach(b => b.onclick = () => { teklifYanit(+b.dataset.ka, true); kaydet(); ciz(); });
   $$("[data-re]").forEach(b => b.onclick = () => { teklifYanit(+b.dataset.re, false); kaydet(); ciz(); });
+  $$("[data-pz]").forEach(b => b.onclick = () => satisPazarligi(S.teklifler.find(x => x.id === +b.dataset.pz)));
   const ara = () => {
     arama = { ad: $("#aAd").value.trim(), lig: $("#aLig").value, mev: $("#aMev").value, yas: $("#aYas").value, deger: $("#aDeg").value, guc: $("#aGuc").value };
     const q = arama.ad.toLocaleLowerCase("tr"), l = [];
@@ -818,6 +1094,7 @@ EKRAN.transfer = () => {
 EKRAN.kulup = () => {
   const t = benim(), sira = tablo(t.lig).findIndex(x => x.id === t.id) + 1, maas = t.oyuncular.reduce((x, p) => x + p.maas, 0);
   $("#ekran").innerHTML = takimBant(t) + panel("Kulüp", `Şehir: ${esc(t.sehir) || "-"}<br>Stadyum: ${esc(t.stad) || "-"}${t.kap ? ` (${Number(t.kap).toLocaleString("tr")} kişilik)` : ""}<br>Teknik direktör: ${esc(S.menajer)} <span class="soluk">(gerçekte: ${esc(t.td) || "-"})</span>`)
+    + panel("Takım formu", `Gerçek dünya formu: ${formYazi(t)}${t.gercekPpg ? ` <span class="soluk">(gerçekte maç başı ${t.gercekPpg} puan)</span>` : ""}<br><span class="soluk" style="font-size:12px">Form, takımın gerçek sonuçlarının kadro gücüne göre beklenenden ne kadar iyi/kötü olduğunu gösterir ve maç motorunda takım uyumu olarak etkilidir.</span>`)
     + panel("Yönetim", `Lig: ${esc(lig(t.lig).ad)}<br>Sezon hedefi: <b>${hedefYazi(t.hedef)}</b><br>Şu anki sıra: <b>${sira}.</b><br>Yönetim güveni<div class="bar"><i style="width:${S.guven}%;background:${S.guven > 50 ? "#3ec43e" : S.guven > 25 ? "#f1c623" : "#e04545"}"></i></div>`)
     + panel("Finans", `Transfer bütçesi: <b>${para(t.bakiye)}</b><br>Yıllık maaş gideri: ${para(maas)}<br>Kadro değeri: ${para(t.oyuncular.reduce((x, p) => x + deger(p), 0))}`);
 };
@@ -829,7 +1106,7 @@ EKRAN.takimlar = () => {
 EKRAN.takim = id => {
   const t = takim(id) || benim(), l = t.oyuncular.slice().sort((a, b) => MSIRA[grup(a)] - MSIRA[grup(b)] || b.guc - a.guc).map(p => [p, t]);
   const sira = tablo(t.lig).findIndex(x => x.id === t.id) + 1;
-  $("#ekran").innerHTML = takimBant(t, `${esc(lig(t.lig).ad)} · ${sira}. sıra · TD: ${t.id === S.takimId ? esc(S.menajer) : esc(t.td) || "-"} · ${esc(t.stad)}`) + panel(`Kadro (${t.oyuncular.length}) · Diziliş ${esc(t.taktik.diz)}`, oyuncuTablo(l, { transfer: true }));
+  $("#ekran").innerHTML = takimBant(t, `${esc(lig(t.lig).ad)} · ${sira}. sıra · Form: ${formYazi(t)} · TD: ${t.id === S.takimId ? esc(S.menajer) : esc(t.td) || "-"} · ${esc(t.stad)}`) + panel(`Kadro (${t.oyuncular.length}) · Diziliş ${esc(t.taktik.diz)}`, oyuncuTablo(l, { transfer: true }));
   tikBagla();
 };
 EKRAN.oyun = () => {
@@ -860,7 +1137,7 @@ EKRAN.macOnu = () => {
   const rEn = rk.oyuncular.slice().sort((a, b) => b.guc - a.guc).slice(0, 3);
   $("#ekran").innerHTML = `<h2>Maç Günü · ${esc(lig(ben.lig).ad)} ${S.hafta + 1}. Hafta</h2>
   <div class="skorBant"><div class="sk ev"><span class="n">${esc(ev.ad)}</span></div><div class="sk dep"><span class="n" style="text-align:right">${esc(dep.ad)}</span></div></div>
-  ${panel("Maç öncesi", `Stadyum: ${esc(ev.stad) || "-"}<br>Rakip: <a href="#" id="rk">${esc(rk.ad)}</a> · ${rSira}. sırada · Form: ${rk.puan.form.join(" ") || "-"} · Diziliş: ${esc(rk.taktik.diz)}<br>Dikkat: ${rEn.map(p => esc(p.ad)).join(", ")}<br>Senin taktiğin: <b>${esc(ben.taktik.diz)}</b> · ${ben.taktik.men} · Pres ${ben.taktik.pres}${eksik.length ? `<br><span class="kirmiziY">Eksikler: ${eksik.map(p => esc(p.ad) + (p.sakat ? " (sakat)" : " (cezalı)")).join(", ")}</span>` : ""}`)}
+  ${panel("Maç öncesi", `Stadyum: ${esc(ev.stad) || "-"}<br>Rakip: <a href="#" id="rk">${esc(rk.ad)}</a> · ${rSira}. sırada · Takım formu: ${formYazi(rk)} · Son maçlar: ${rk.puan.form.join(" ") || "-"} · Diziliş: ${esc(rk.taktik.diz)}<br>Dikkat: ${rEn.map(p => esc(p.ad)).join(", ")}<br>Senin taktiğin: <b>${esc(ben.taktik.diz)}</b> · ${ben.taktik.men} · Pres ${ben.taktik.pres}${eksik.length ? `<br><span class="kirmiziY">Eksikler: ${eksik.map(p => esc(p.ad) + (p.sakat ? " (sakat)" : " (cezalı)")).join(", ")}</span>` : ""}`)}
   ${panel("İlk 11", ben.taktik.ilk.map((id, i) => { const p = id && oy(id); return `<b>${ROL_AD[rolBul(ben.taktik.poz[i], i)]}</b> ${p ? esc(p.ad) + ` <span class="soluk">${Math.round(p.kond)}%</span>` : "<span class='kirmiziY'>BOŞ</span>"}`; }).join("<br>"))}
   <div class="sira"><button class="sari" id="mB">Maça çık</button><button id="mT">Taktiği düzenle</button><select id="mM">${[["tam", "Tam maç"], ["onemli", "Önemli anlar"], ["sonuc", "Sadece sonuç"]].map(([v, a]) => `<option value="${v}" ${S.mod === v ? "selected" : ""}>${a}</option>`).join("")}</select></div>`;
   $("#rk").onclick = e => { e.preventDefault(); git("takim", rk.id); };
@@ -878,7 +1155,7 @@ function macBaslat() {
   const M = macHazirla(ev, dep);
   const benT = m.ev === S.takimId ? M.ev : M.dep;
   const diger = digerMaclar(m); // aynı haftanın diğer maçları (canlı skorlar için önceden hesaplanır)
-  C = { M, m, benT, rakT: benT === M.ev ? M.dep : M.ev, dur: false, sekme: "saha", diger, son: null, anim: null, raf: null, bitti: false, yazi: { m: "Maç başlıyor...", c: "" } };
+  C = { M, m, benT, rakT: benT === M.ev ? M.dep : M.ev, dur: false, skor: [0, 0], sekme: "saha", diger, son: null, anim: null, raf: null, bitti: false, yazi: { m: "Maç başlıyor...", c: "" } };
   aktif = { ekran: "mac", arg: null };
   macEkrani();
   C.anim = animKur();
@@ -926,6 +1203,11 @@ function dkSayi(s) { s = String(s); if (s.startsWith("45+")) return 45 + +s.slic
 function dkSayiM(M) { return M.yari === 1 && M.dk > 45 ? 45 + (M.dk - 45) * 0.01 : M.yari === 2 && M.dk > 90 ? 90 + (M.dk - 90) * 0.01 : M.dk; }
 function yaz(o) {
   C.yazi = { m: (o.dk ? o.dk + "' " : "") + o.y, c: o.c || "" };
+  if (o.skor) {
+    C.skor = o.skor.slice(); ustGuncelle();
+    const el = $(o.taraf === "ev" ? "#cG1" : "#cG2"); if (el) { el.classList.remove("flas"); void el.offsetWidth; el.classList.add("flas"); }
+    if (navigator.vibrate) try { navigator.vibrate(o.taraf === (C.benT === C.M.ev ? "ev" : "dep") ? [80, 60, 160] : 60); } catch (e) { }
+  }
   const b = $("#cBar"); if (b) { b.textContent = C.yazi.m; b.className = "anlatimBar " + (o.c === "gol" ? "gol" : o.c === "kirmizi" ? "kirmizi" : o.c === "kart" ? "kart" : ""); }
 }
 function macAdimCanli(sessiz) {
@@ -937,7 +1219,8 @@ function macAdimCanli(sessiz) {
 function ustGuncelle() {
   const M = C.M; if (!$("#cDk")) return;
   $("#cDk").textContent = dkYazi(M); $("#cYari").textContent = M.yari === 1 ? "1. Yarı" : "2. Yarı";
-  $("#cG1").textContent = M.ev.gol; $("#cG2").textContent = M.dep.gol;
+  const sk = C.bitti ? [M.ev.gol, M.dep.gol] : C.skor;
+  $("#cG1").textContent = sk[0]; $("#cG2").textContent = sk[1];
 }
 function dakikaBaslat() {
   const M = C.M;
@@ -948,7 +1231,9 @@ function dakikaBaslat() {
   ustGuncelle();
   const onemli = M.anim.tur === "gol" || M.anim.tur === "kurtar" || M.anim.tur === "aut" || O.some(o => o.c);
   const temel = S.mod === "tam" || onemli ? 1500 : 110;
-  A.sure = temel / (S.hiz || 1); A.t0 = performance.now(); A.ilerleme = 0;
+  const gol = M.anim.tur === "gol";
+  A.sure = (gol ? 1500 + 3200 : temel) / (S.hiz || 1); A.oran = gol ? 1500 / 4700 : 1; A.t0 = performance.now(); A.ilerleme = 0;
+  A.kutlama = gol ? { tr: M.anim.taraf, id: M.anim.sutcu, ad: (oy(M.anim.sutcu) || {}).ad || "", takim: (M.anim.taraf === "ev" ? M.ev : M.dep).t.ad, dk: dkYazi(M), kose: null } : null;
   animDakika();
   if (C.sekme !== "saha") sekmeCiz();
   // benim oyuncum sakatlandı veya kırmızı kart → durdur ve taktik ekranını öner
@@ -961,7 +1246,8 @@ function cizDongu(now) {
   const A = C.anim;
   if (!C.dur && !C.bitti) {
     A.ilerleme = Math.min(1, (now - A.t0) / A.sure);
-    (A.olaylar || []).forEach(o => { if (o.z && !o._g && A.ilerleme >= o.z) { o._g = true; yaz(o); } });
+    const prO = Math.min(1, A.ilerleme / (A.oran || 1));
+    (A.olaylar || []).forEach(o => { if (o.z && !o._g && prO >= o.z) { o._g = true; yaz(o); } });
     if (A.ilerleme >= 1) {
       (A.olaylar || []).forEach(o => { if (o.z && !o._g) { o._g = true; yaz(o); } });
       if (C.bekleyen) { const b = C.bekleyen; C.bekleyen = null; macTaktik(b === "kirmizi" ? "Oyuncun kırmızı kart gördü! Dizilişi değiştirerek boşluğu kapatabilirsin." : "Oyuncun sakatlandı! Değişiklik yapabilirsin."); }
@@ -981,7 +1267,10 @@ function hedefKonum(tr, i, topL) {
   const bizde = M.anim && M.anim.taraf === tr;
   let derin;
   if (i === 0) derin = 0.03 + topOwn * 0.06;
-  else derin = kis(pz[1] * 0.55 + 0.06 + topOwn * 0.38 + (bizde ? 0.05 : -0.03), 0.04, 0.97);
+  else {
+    let td = 0; ((T.tal || [])[i] || []).forEach(k => { const v = TALIMAT[k] && TALIMAT[k].derin; if (v) td += (v > 0 ? (bizde ? v : v * 0.3) : v); });
+    derin = kis(pz[1] * 0.55 + 0.06 + topOwn * 0.38 + (bizde ? 0.05 : -0.03) + td + ekipT(T, "derin"), 0.04, 0.97);
+  }
   let gen = pz[0] + ((tr === "ev" ? topL[1] : 1 - topL[1]) - pz[0]) * 0.22;
   gen += (tr === "ev" ? -0.035 : 0.035);
   const L = tr === "ev" ? derin : 1 - derin, W = tr === "ev" ? gen : 1 - gen;
@@ -1020,7 +1309,8 @@ function karePoz(k) {
   return p;
 }
 function animGuncelle() {
-  const A = C.anim, M = C.M, pr = A.ilerleme, kare = A.kare;
+  const A = C.anim, M = C.M, pr = Math.min(1, A.ilerleme / (A.oran || 1)), kare = A.kare;
+  if (A.kutlama && A.ilerleme > A.oran) return kutlamaGuncelle();
   // top pozisyonu
   let k = 0; while (k < kare.length - 1 && kare[k + 1].t <= pr) k++;
   const a = kare[k], b = kare[k + 1];
@@ -1032,7 +1322,7 @@ function animGuncelle() {
     if (s < tut) top = pa; else { const u = (s - tut) / (1 - tut), e = u * u * (3 - 2 * u); top = [pa[0] + (pb[0] - pa[0]) * e, pa[1] + (pb[1] - pa[1]) * e]; }
     A.sahip = s < tut && a.tr !== undefined ? { tr: a.tr, i: a.i } : null;
   }
-  if (A.sonGol && pr >= 1) { top = [0.5, 0.5]; }
+  if (A.sonGol && pr >= 1 && !A.kutlama) { top = [0.5, 0.5]; }
   A.top = top;
   // oyuncular
   ["ev", "dep"].forEach(tr => {
@@ -1052,6 +1342,44 @@ function animGuncelle() {
     if (en >= 0) { const p = A.oyuncu[tr][en]; A.oyuncu[tr][en] = [p[0] + (top[0] - p[0]) * 0.03, p[1] + (top[1] - p[1]) * 0.03]; }
   });
 }
+function kutlamaGuncelle() {
+  const A = C.anim, M = C.M, K = A.kutlama, tr = K.tr, T = tr === "ev" ? M.ev : M.dep;
+  const si = T.ilk.indexOf(K.id);
+  if (!K.kose) { const p = A.oyuncu[tr][si] || [0.8, 0.5]; K.kose = [tr === "ev" ? 0.97 : 0.03, p[1] < 0.5 ? 0.03 : 0.97]; K.ag = A.top.slice(); }
+  A.top = K.ag; A.sahip = null;
+  const golcuPoz = A.oyuncu[tr][si] || K.kose;
+  ["ev", "dep"].forEach(t2 => {
+    const TT = t2 === "ev" ? M.ev : M.dep;
+    for (let i = 0; i < 11; i++) {
+      const cur = A.oyuncu[t2][i]; if (!cur || !TT.ilk[i]) continue;
+      let h, hiz = 0.04;
+      if (t2 === tr && i === si) { h = K.kose; hiz = 0.06; }
+      else if (t2 === tr && i > 0) { const a = i * 0.9; h = [golcuPoz[0] - (tr === "ev" ? 0.04 : -0.04) + Math.cos(a) * 0.035, golcuPoz[1] + Math.sin(a) * 0.05]; hiz = 0.035; }
+      else { h = hedefKonum(t2, i, [0.5, 0.5]) || cur; hiz = 0.015; }
+      A.oyuncu[t2][i] = [cur[0] + (h[0] - cur[0]) * hiz, cur[1] + (h[1] - cur[1]) * hiz];
+    }
+  });
+}
+function agCiz(g, X, Y, L, G, m, sag, dalga) {
+  const x0 = sag ? X(1) : m - 26, w = 26, y0 = Y(0.445), h = G * 0.11;
+  g.save(); g.strokeStyle = "#ffffffaa"; g.lineWidth = 1.2;
+  for (let i = 0; i <= 6; i++) { const x = x0 + w * i / 6; g.beginPath(); for (let j = 0; j <= 10; j++) { const y = y0 + h * j / 10, d = dalga * Math.sin(j * 1.3 + i + performance.now() / 45) * (sag ? 1 : -1); j ? g.lineTo(x + d, y) : g.moveTo(x + d, y); } g.stroke(); }
+  for (let j = 0; j <= 8; j++) { const y = y0 + h * j / 8; g.beginPath(); for (let i = 0; i <= 6; i++) { const x = x0 + w * i / 6, d = dalga * Math.sin(i * 1.7 + j + performance.now() / 40); i ? g.lineTo(x, y + d) : g.moveTo(x, y + d); } g.stroke(); }
+  g.restore();
+}
+function golYazisi(g, W, H, K, k) {
+  g.save();
+  g.fillStyle = `rgba(10,26,70,${Math.min(0.55, k * 3)})`; g.fillRect(0, H * 0.3, W, H * 0.4);
+  const s = 1 + 0.12 * Math.sin(performance.now() / 90) + (k < 0.12 ? (0.12 - k) * 6 : 0);
+  g.translate(W / 2, H * 0.47); g.scale(s, s);
+  g.font = "italic 900 110px Tahoma, Verdana, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.strokeStyle = "#0a1a45"; g.strokeText("GOOOL!", 0, 0);
+  const gr = g.createLinearGradient(0, -50, 0, 50); gr.addColorStop(0, "#fff7b0"); gr.addColorStop(0.5, "#ffe14d"); gr.addColorStop(1, "#e0a10c");
+  g.fillStyle = gr; g.fillText("GOOOL!", 0, 0);
+  g.restore();
+  g.save(); g.font = "bold 34px Tahoma, sans-serif"; g.textAlign = "center"; g.fillStyle = "#fff"; g.strokeStyle = "#0a1a45"; g.lineWidth = 6;
+  const alt = `${K.ad}  ${K.dk}'  ·  ${K.takim}`; g.strokeText(alt, W / 2, H * 0.62); g.fillText(alt, W / 2, H * 0.62); g.restore();
+}
 function sahaCiz(now) {
   const cv = $("#saha2d"); if (!cv) return;
   animGuncelle();
@@ -1068,7 +1396,10 @@ function sahaCiz(now) {
     g.beginPath(); g.arc(l ? X(1) - L * 0.105 : m + L * 0.105, H / 2, G * 0.135, l ? Math.PI * 0.69 : -Math.PI * 0.31, l ? Math.PI * 1.31 : Math.PI * 0.31); g.stroke();
     g.fillStyle = "#ffffff"; g.fillRect(l ? X(1) : m - 10, Y(0.445), 10, G * 0.11); void s;
   });
-  const M = C.M, A = C.anim;
+  const M = C.M, A = C.anim, K = A.kutlama && A.ilerleme > A.oran ? A.kutlama : null;
+  const kk = K ? (A.ilerleme - A.oran) / (1 - A.oran) : 0;
+  agCiz(g, X, Y, L, G, m, true, K && K.tr === "ev" ? 6 * (1 - kk) : 0);
+  agCiz(g, X, Y, L, G, m, false, K && K.tr === "dep" ? 6 * (1 - kk) : 0);
   const evR = M.ev.t.r1, depR = renkFark(M.ev.t.r1, M.dep.t.r1) < 160 ? (renkFark(M.ev.t.r1, M.dep.t.r2) < 160 ? "#ffffff" : M.dep.t.r2) : M.dep.t.r1;
   const kisiCiz = (tr, renk) => {
     const T = tr === "ev" ? M.ev : M.dep;
@@ -1084,6 +1415,10 @@ function sahaCiz(now) {
   kisiCiz("dep", depR); kisiCiz("ev", evR);
   const tp = A.top; g.beginPath(); g.arc(X(tp[0]), Y(tp[1]) + 2, 7, 0, 7); g.fillStyle = "#0006"; g.fill();
   g.beginPath(); g.arc(X(tp[0]), Y(tp[1]), 7, 0, 7); g.fillStyle = "#ffee33"; g.fill(); g.strokeStyle = "#333"; g.lineWidth = 1.5; g.stroke();
+  if (K) {
+    g.save(); g.strokeStyle = `rgba(255,225,77,${0.5 + 0.5 * Math.sin(performance.now() / 80)})`; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12); g.restore();
+    golYazisi(g, W, H, K, kk);
+  }
   // saat
   g.fillStyle = "#13245ad0"; g.fillRect(10, 6, 86, 26); g.fillStyle = "#ffe14d"; g.font = "bold 18px Tahoma"; g.textAlign = "left"; g.textBaseline = "middle";
   const sn = Math.floor(A.ilerleme * 60); g.fillText(`${String(Math.max(0, M.dk - 1)).padStart(2, "0")}:${String(sn).padStart(2, "0")}`, 18, 20);
@@ -1107,7 +1442,7 @@ function macTaktik(uyari, devreden) {
   C.dur = true; if ($("#cDur")) $("#cDur").textContent = "Devam";
   const T = C.benT;
   modal("Maç İçi Taktik", `${uyari ? `<p class="sariY"><b>${uyari}</b></p>` : ""}<div id="mEd"></div><div class="sira"><button class="sari" id="mK">${devreden ? "Devre arasına dön" : "Tamam, maça dön"}</button></div>`, true);
-  const ctx = { t: T.t, poz: T.poz, ilk: T.ilk, yedek: T.yedek, macta: true, T, degisiklik: (c, g) => yaz({ dk: dkYazi(C.M), y: `Oyuncu değişikliği (${T.t.kisa}): ${c.ad} çıktı, ${g.ad} girdi.` }) };
+  const ctx = { t: T.t, poz: T.poz, ilk: T.ilk, yedek: T.yedek, tal: T.tal, macta: true, T, degisiklik: (c, g) => yaz({ dk: dkYazi(C.M), y: `Oyuncu değişikliği (${T.t.kisa}): ${c.ad} çıktı, ${g.ad} girdi.` }) };
   taktikEditor($("#mEd"), ctx);
   $("#mK").onclick = () => {
     T.ilk = ctx.ilk; T.yedek = ctx.yedek;
@@ -1149,18 +1484,20 @@ EKRAN.rapor = () => {
 // ================= başlangıç =================
 function takimSecEkrani(kovuldu) {
   $("#ust").style.display = "none"; $("#menu").style.display = "none";
-  const V = window.LIG_VERI; let sl = "TR1";
+  const V = window.LIG_VERI; let sl = "TR1", mod = "guncel";
   const ciz3 = () => {
     const kaynak = kovuldu ? S.takimlar : V.takimlar, ligler = kovuldu ? S.ligler : V.ligler;
+    const gSira = t => { if (kovuldu) return 0; const L = ligler.find(l => l.id === t.lig), s = ((L && L.gercek && L.gercek.satirlar) || []).slice().sort((a, b) => (3 * b.g + b.b + (b.ek || 0)) - (3 * a.g + a.b + (a.ek || 0)) || (b.ag - b.yg) - (a.ag - a.yg)); const i = s.findIndex(r => r.id === t.id); return i + 1; };
     const gucH = t => { const l = t.oyuncular.map(p => p.guc).sort((a, b) => b - a).slice(0, 14); return l.reduce((a, b) => a + b, 0) / l.length; };
     $("#ekran").innerHTML = `<div class="giris"><div class="logo">MENAJER<span>SEZON 03/04</span></div><p class="alt">2026/27 sezonu · ${V.takimlar.length} kulüp · ${V.takimlar.reduce((a, t) => a + t.oyuncular.length, 0)} oyuncu · güncel kadrolar</p>
-    ${kovuldu ? `<p class="sariY">Yeni kulübünü seç</p>` : panel("Menajer", `<input id="gAd" placeholder="Menajer adın" style="width:100%" maxlength="30">`)}
+    ${kovuldu ? `<p class="sariY">Yeni kulübünü seç</p>` : panel("Menajer", `<input id="gAd" placeholder="Menajer adın" style="width:100%" maxlength="30"><div class="sira" style="justify-content:center;margin-top:8px"><button class="${mod === "guncel" ? "sari" : ""}" data-mod="guncel">Güncel durumdan başla</button><button class="${mod === "bas" ? "sari" : ""}" data-mod="bas">Sezon başından başla</button></div><div class="soluk" style="font-size:12px">${mod === "guncel" ? `Gerçek puan durumu yüklenir (Süper Lig: ${esc((V.ligler[0].gercek || {}).guncelleme || "")}), oyun devre arasında başlar.` : "2026/27 sezonu Ağustos'tan başlar, tüm maçlar oynanır."} Takımların gerçek formu her iki modda da hesaba katılır.</div>`)}
     <div class="sekmeler" style="justify-content:center">${ligler.map(l => `<button class="${l.id === sl ? "secili" : ""}" data-gl="${l.id}">${esc(l.ad)}</button>`).join("")}</div>
-    <div class="takimIzgara">${kaynak.filter(t => t.lig === sl && (!kovuldu || t.id !== S.takimId)).sort((a, b) => gucH(b) - gucH(a)).map(t => `<button data-gt="${t.id}"><span class="renk" style="background:linear-gradient(${t.r1} 55%,${t.r2} 55%)"></span><span style="flex:1">${esc(t.ad)}<br><span class="sariY" style="font-size:10px">${yildiz(gucH(t))}</span></span></button>`).join("")}</div></div>`;
+    <div class="takimIzgara">${kaynak.filter(t => t.lig === sl && (!kovuldu || t.id !== S.takimId)).sort((a, b) => gucH(b) - gucH(a)).map(t => `<button data-gt="${t.id}"><span class="renk" style="background:linear-gradient(${t.r1} 55%,${t.r2} 55%)"></span><span style="flex:1">${esc(t.ad)}<br><span class="sariY" style="font-size:10px">${yildiz(gucH(t))}</span>${gSira(t) ? ` <span class="soluk" style="font-size:10px">· ${gSira(t)}. sırada</span>` : ""}</span></button>`).join("")}</div></div>`;
     $$("[data-gl]").forEach(b => b.onclick = () => { const ad = $("#gAd") && $("#gAd").value; sl = b.dataset.gl; ciz3(); if (ad && $("#gAd")) $("#gAd").value = ad; });
+    $$("[data-mod]").forEach(b => b.onclick = () => { const ad = $("#gAd") && $("#gAd").value; mod = b.dataset.mod; ciz3(); if (ad && $("#gAd")) $("#gAd").value = ad; });
     $$("[data-gt]").forEach(b => b.onclick = () => {
       if (kovuldu) { S.takimId = b.dataset.gt; S.kovuldu = false; S.guven = 50; hedefBelirle(); const t = benim(); haberEkle("Yönetim", "Yeni görev: " + t.ad, `${esc(S.menajer)}, ${t.ad}'ın yeni teknik direktörü oldu. Hedef: ${hedefYazi(t.hedef)}.`); kaydet(); }
-      else yeniOyun((($("#gAd") || {}).value || "").trim() || "Hoca", b.dataset.gt);
+      else yeniOyun((($("#gAd") || {}).value || "").trim() || "Hoca", b.dataset.gt, mod === "guncel");
       $("#ust").style.display = ""; $("#menu").style.display = ""; gecmisEkran = []; git("haberler", null, true);
     });
   };

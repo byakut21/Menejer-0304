@@ -14,6 +14,12 @@ Her `main` push'unda GitHub Actions APK'yı derler ve **Releases → son-surum**
 - **2D maç motoru:** CM 03/04 gibi boncuklu saha, skor bandı, anlatım çubuğu; Genel, İstatistik, 2D Saha, Puanlar, Anlatım ve Diğer Maçlar (canlı skorlar) sekmeleri. Tam maç / önemli anlar / sadece sonuç modları.
 - **Taktik ekranı:** oyuncuları sahada sürükleyerek serbest yerleşim, mevki uyumu uyarısı, 8 hazır diziliş, oyun anlayışı / pres / tempo.
 - **Maç içi taktik:** istediğin an durdur, diziliş ve oyuncu yerleşimini değiştir, 5 değişiklik. Kırmızı kart veya sakatlıkta oyun durur ve taktik ekranı açılır; 10 kişiyle dizilişi yeniden kurabilirsin.
+- **Gol animasyonu:** ağ dalgalanması, GOOOL yazısı, köşe bayrağına kutlama koşusu, yanıp sönen skor.
+- **Gerçek form:** 7 ligin gerçek puan tabloları Wikipedia'dan çekilir. Takımların gerçek sonuçları kadro gücüne göre beklenenden iyiyse/kötüyse maç motorunda "takım formu" olarak etki eder. "Güncel durumdan başla" ile gerçek puan durumundan, devre arasından devam edilir.
+- **Takım anlayışı:** Önde bas, Geride karşıla, Ofsayt tuzağı, Kontra atak, Kanatlardan oyna, Kısa pas / Uzun top, Zaman geçir.
+- **Oyuncu talimatları:** İleri çık, Geride kal, Serbest rol, Daha çok şut çek, Orta yap, Ara pası, Dripling, Sert müdahale, Baskı yap.
+- **Antrenman ve gelişim:** bireysel odak (hücum, teknik, savunma, fizik, kalecilik, duran top) ve yoğunluk; haftalık gelişim yaşa, potansiyele ve maç süresine bağlı; kiralık gönderme.
+- **Pazarlık:** kulüple bonservis pazarlığı (karşı teklif, sabır), oyuncuyla maaş / süre / imza parası pazarlığı, satışta karşı teklif, sözleşme yenileme pazarlığı.
 - **Lig yapısı:** Süper Lig'den 3 takım düşer; 1. Lig'den ilk 2 direkt çıkar, 3-6 arası play-off oynar.
 - Transfer (tüm liglerden oyuncu arama, takip listesi, gelen teklifler), sözleşmeler, yönetim hedefi ve güveni, sezon sonu yaşlanma/gelişim, altyapıdan gençler.
 

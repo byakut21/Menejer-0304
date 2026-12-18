@@ -130,3 +130,11 @@ tr.secim>td{background:#3f6fd0!important}
 @media(min-width:960px){#menu{transform:none}#ekran{padding-left:208px;max-width:1220px}#menuBtn{display:none}}
 
 .etk{display:inline-flex;flex-direction:column;font-size:10px;color:var(--soluk);gap:1px}
+.talIzgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px}
+.talK{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid #3e66bd;border-radius:8px;background:#0f2560;cursor:pointer}
+.talK.acik{background:#2f5bc0;border-color:#ffe14d}
+.talK b{color:var(--sari);width:16px;text-align:center}
+.talK input{width:16px;height:16px;margin:0}
+@keyframes golFlash{0%,100%{background:#fff;transform:scale(1)}25%,75%{background:#ffe14d;transform:scale(1.25)}50%{background:#fff;transform:scale(1.1)}}
+.skorBant .gk.flas{animation:golFlash .5s ease-in-out 5}
+.aOdak,.aYog{max-width:100%;font-size:12px;padding:4px;margin:1px 0}

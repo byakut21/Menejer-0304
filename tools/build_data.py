@@ -225,6 +225,29 @@ def main():
             takimlar.append(dict(id=f"T{len(takimlar) + 1}", lig=lid, ad=ad, kisa=kisa, sayfa=t["sayfa"], stad=temiz_alan(t["stad"]),
                                  kap=re.sub(r"[^0-9]", "", (t["kapasite"] or "").split("[")[0].split("(")[0])[:6], td=temiz_alan(t["td"]),
                                  sehir=temiz_alan(t["sehir"]), r1=r1, r2=r2, guc=guc, oyuncular=oyuncular))
+    # gercek puan tablolari -> takim id eslemesi
+    for lg in ligler:
+        tb = (ham[lg["id"]].get("tablo") or {})
+        satir = []
+        lt = [t for t in takimlar if t["lig"] == lg["id"]]
+        for r in tb.get("satirlar", []):
+            if r["g"] + r["b"] + r["m"] == 0:
+                continue
+            hedef = None
+            for t, hamt in ((t, next(x for x in ham[lg["id"]]["takimlar"] if x["sayfa"] == t["sayfa"])) for t in lt):
+                if r["sayfa"] in (hamt["ad"], hamt["sayfa"]):
+                    hedef = t; break
+            if not hedef:
+                nr = norm(r["ad"] or r["sayfa"])
+                for t in lt:
+                    if nr and (nr in norm(t["sayfa"]) or norm(t["ad"]) in nr):
+                        hedef = t; break
+            if hedef:
+                satir.append(dict(id=hedef["id"], g=r["g"], b=r["b"], m=r["m"], ag=r["ag"], yg=r["yg"], ek=r.get("ek", 0)))
+            else:
+                print("  !! tablo eslesmedi:", lg["id"], r["sayfa"])
+        lg["gercek"] = dict(guncelleme=tb.get("guncelleme", ""), satirlar=satir)
+        print(lg["id"], "gercek tablo:", len(satir), "takim,", tb.get("guncelleme", ""))
     veri = dict(sezon="2026/27", kaynak="Wikipedia (Aralık 2026) + EA FC 26 veri seti", ligler=ligler, takimlar=takimlar)
     with open(CIKTI, "w", encoding="utf-8") as f:
         f.write("// Otomatik uretildi: tools/build_data.py\n")
