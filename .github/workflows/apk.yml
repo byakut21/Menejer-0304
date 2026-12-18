@@ -23,9 +23,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Veri dosyasını üret
-        run: python3 tools/build_data.py
-
       - name: APK derle
         run: gradle assembleRelease --no-daemon
 
