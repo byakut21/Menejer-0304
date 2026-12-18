@@ -1,0 +1,193 @@
+== Trendyol Süper Lig
+|main|style=WDL
+|section=table
+|source=[http://www.tff.org/default.aspx?pageID=198 Süper Lig]
+|result1=CLLS |result2=CL3Q |result3=EL2Q |result4=ECL2Q |result16=REL |result17=REL |result18=REL
+
+
+|team_order = GAL, TRA, BEŞ, AME, FEN, KAS, KOC, BAŞ, RİZ, GÖZ, ÇOR, GEN, ERZ, KON, ALA, SAM, GAZ, EYÜ
+
+
+|update=14 December 2026
+
+|win_ALA=3|draw_ALA=4 |loss_ALA=8 |gf_ALA=13 |ga_ALA=25 
+|win_AME=9|draw_AME=3 |loss_AME=3 |gf_AME=35 |ga_AME=19 
+|win_BAŞ=7|draw_BAŞ=3 |loss_BAŞ=5 |gf_BAŞ=30 |ga_BAŞ=24 
+|win_BEŞ=10|draw_BEŞ=2 |loss_BEŞ=3 |gf_BEŞ=37 |ga_BEŞ=18 
+|win_ÇOR=5|draw_ÇOR=1 |loss_ÇOR=9 |gf_ÇOR=23 |ga_ÇOR=33 
+|win_ERZ=4|draw_ERZ=3 |loss_ERZ=8 |gf_ERZ=12 |ga_ERZ=24 
+|win_EYÜ=1|draw_EYÜ=1 |loss_EYÜ=13|gf_EYÜ=4 |ga_EYÜ=40
+|win_FEN=8|draw_FEN=3 |loss_FEN=4 |gf_FEN=39|ga_FEN=15 
+|win_GAL=12|draw_GAL=2 |loss_GAL=1 |gf_GAL=37|ga_GAL=19 
+|win_GAZ=2|draw_GAZ=2 |loss_GAZ=11|gf_GAZ=11|ga_GAZ=27 
+|win_GEN=4|draw_GEN=3 |loss_GEN=8 |gf_GEN=15|ga_GEN=26 
+|win_GÖZ=6|draw_GÖZ=4 |loss_GÖZ=5 |gf_GÖZ=27|ga_GÖZ=22
+|win_KAS=7|draw_KAS=6 |loss_KAS=2 |gf_KAS=23|ga_KAS=16 
+|win_KOC=8|draw_KOC=3 |loss_KOC=4 |gf_KOC=20|ga_KOC=14 
+|win_KON=4|draw_KON=2 |loss_KON=9 |gf_KON=13|ga_KON=22 
+|win_RİZ=7|draw_RİZ=2 |loss_
+== Trendyol 1. Lig
+|main|style=WDL |section=table |source=[https://www.tff.org/default.aspx?pageID=142 TFF], [https://www.flashscore.co.uk/standings/4j3BAWrp/llS6O0mJ/#/llS6O0mJ/standings/overall/] 
+|result1=PROM |result2=PROM |result3=POFFF |result4=POFF |result5=POFF |result6=POFF |result7=POFF |result17=REL |result18=REL |result19=REL |result20=REL 
+ |team_order= BUR, IĞD, KAY, BAP, BOD, KEÇ, ESE, ANT, KAR, MAR, MUĞ, ÜMR, SAR, MAN, BAN, VAN, PEN, SİV, İST, BOL 
+| name_ANT=[[Antalyaspor]] 
+| name_BAN=[[Bandırmaspor]] 
+| name_BAP=[[Batman Petrolspor]] 
+| name_BOD=[[Bodrum F.K.|Bodrumspor]] 
+| name_BOL=[[Boluspor]] 
+| name_BUR=[[Bursaspor]] 
+| name_ESE=[[Esenler Erokspor]] 
+| name_IĞD=[[Iğdır F.K.|Iğdır]] 
+| name_İST=[[İstanbulspor]] 
+| name_KAR=[[Fatih Karagümrük S.K.|Karagümrük]] 
+| name_KAY=[[Kayserispor]] 
+| name_KEÇ=[[Ankara Keçiörengücü S.K.|Keçiörengücü]] 
+| name_MAN=[[Manisa F.K.|Manisa]] | name_MAR=[[Mardin 1969 S.K.|Mardin 1969]] 
+| name_MUĞ=[[Muğlaspor]] 
+| name_PEN=[[Pendikspor]] 
+| name_SAR=[[Sarıyer S.K.|Sarıyer]] 
+| name_SİV=[[Sivasspor]] 
+| name_ÜMR=[[Ümraniyespor]] 
+| name_VAN=[[Vanspor F.K.|Vanspor]] 
+ 
+|update=12 December 2026 |win_ANT=8 |draw_ANT=3 |loss_ANT=7 |gf_ANT=27|ga_ANT=25
+== Premier League
+|main|style=WDL
+|source=[https://www.premierleague.com/en/tables/premier-league/2026-27/all-matchweeks Premier League]
+
+
+|auto_generate_standings=y
+|ranking_criteria=pts, gd, gf
+
+|
+|name_ARS=[[Arsenal F.C.|Arsenal]]
+|name_AVL=[[Aston Villa F.C.|Aston Villa]]
+|name_BOU=[[AFC Bournemouth|Bournemouth]]
+|name_BRE=[[Brentford F.C.|Brentford]]
+|name_BHA=[[Brighton & Hove Albion F.C.|Brighton & Hove Albion]]
+|name_CHE=[[Chelsea F.C.|Chelsea]]
+|name_COV=[[Coventry City F.C.|Coventry City]]
+|name_CRY=[[Crystal Palace F.C.|Crystal Palace]]
+|name_EVE=[[Everton F.C.|Everton]]
+|name_FUL=[[Fulham F.C.|Fulham]]
+|name_HUL=[[Hull City A.F.C.|Hull City]]
+|name_IPS=[[Ipswich Town F.C.|Ipswich Town]]  
+|name_LEE=[[Leeds United F.C.|Leeds United]]
+|name_LIV=[[Liverpool F.C.|Liverpool]]
+|name_MCI=[[Manchester City F.C.|Manchester City]]
+|name_MUN=[[Manchester United F.C.|Manchester United]]
+|name_NEW=[[Newcastle United F.C.|Newcastle United]] 
+|name_NFO=[[Nottingham Forest F.C.|Nottingham Forest]]
+|name_SUN=[[Sunderland A.F.C.|Sunderland]]
+|name_TOT=[[Tottenham Hotspur F.C.|Tottenham Hotspur]]
+
+
+
+
+
+
+|show_limit=5
+|class_rules=1) Points; 2) Goal difference; 3) Goals scored; 4) If the champions, relegated
+== La Liga
+|main|style=WDL
+|source=[https://www.laliga.com/en-GB/laliga-easports/standing LaLiga EA Sports]
+
+
+|auto_generate_standings=y
+|ranking_criteria=pts, h2h_pts, h2h_gd, gd, gf
+|h2h_after_complete=yes
+
+
+|name_ALA=[[Deportivo Alavés|Alavés]]
+|name_ATH=[[Athletic Bilbao]]
+|name_ATM=[[Atlético Madrid]]
+|name_BAR=[[FC Barcelona|Barcelona]]
+|name_CEL=[[RC Celta de Vigo|Celta Vigo]]
+|name_DEP=[[Deportivo de A Coruña|Deportivo A Coruña]]
+|name_ELC=[[Elche CF|Elche]]
+|name_ESP=[[RCD Espanyol|Espanyol]]
+|name_GET=[[Getafe CF|Getafe]]
+|name_LEV=[[Levante UD|Levante]]
+|name_MAL=[[Málaga CF|Málaga]] 
+|name_OSA=[[CA Osasuna|Osasuna]]
+|name_RAC=[[Racing de Santander|Racing Santander]]
+|name_RAY=[[Rayo Vallecano]]
+|name_BET=[[Real Betis]]
+|name_RMA=[[Real Madrid CF|Real Madrid]]
+|name_RSO=[[Real Sociedad]]
+|name_SEV=[[Sevilla FC|Sevilla]]
+|name_VAL=[[Valencia CF|Valencia]]
+|name_VIL=[[Villarreal CF|Villarreal]] 
+
+
+|show_limit=5
+|class_rules=1) Points; 2) Head-to-head points; 3) Head-to-head goal difference; 4) Goal difference; 5) Goals scored; 6) Fair-play points (if three or more teams tied); 7) Play-off at neutral site.<ref>{{cite book |url=https://rfef.es/sites/default/files/2025-11/20251112_Regla
+== Serie A
+|main|style=WDL
+|source=[https://www.legaseriea.it/en Serie A]
+|show_limit=5
+|class_rules=1) Points; 2) Head-to-head points; 3) Head-to-head goal difference; 4) Goal difference; 5) Goals scored; 6) Drawing of lots.<br>End-of-season ties on points for 1st or 17th are instead decided by a one- or two-leg play-off, respectively, unless the play-off would involve a UEFA competition finalist (in which case rules 2–6 apply). Rules 2–6 determine home advantage (for 17th, the better-ranked team hosts the second leg); if three or more teams are tied, they also select the two play-off teams.<ref>{{cite press release |location=Rome |url=https://files.figc.it/version/c:ZmUzYzk0MzUtMzU0Zi00:YTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf |title=Comunicato Ufficiale n° 244/A: Deroga art. 51 NOIF – Determinazione classifica Campionato Serie A ss 2026 – 2027 |trans-title=Official Communiqué No. 244/A: Derogation from Art. 51 of the NOIF – Determination of the Serie A Championship standings for the 2026–2027 season |publisher=[[Italian Football Federation]] |date=27 May 2026 |access-date=12 September 2026
+== Bundesliga
+|main|style=WDL
+|source=[https://www.bundesliga.com/en/bundesliga/table/2026-2027 Bundesliga]
+
+
+|auto_generate_standings=y
+|ranking_criteria=pts, gd, gf, h2h_pts, h2h_gd, h2h_gf, h2h_agf, agf
+|h2h_after_complete=freeze
+
+
+|name_AUG=[[FC Augsburg]]
+|name_UNB=[[1. FC Union Berlin|Union Berlin]]
+|name_BRE=[[SV Werder Bremen|Werder Bremen]]
+|name_DOR=[[Borussia Dortmund]]
+|name_ELV=[[SV Elversberg]]
+|name_FRA=[[Eintracht Frankfurt]]
+|name_FRE=[[SC Freiburg]]
+|name_HAM=[[Hamburger SV]]
+|name_HOF=[[TSG 1899 Hoffenheim|TSG Hoffenheim]]
+|name_KÖL=[[1. FC Köln]]
+|name_LEI=[[RB Leipzig]]
+|name_LEV=[[Bayer 04 Leverkusen|Bayer Leverkusen]]
+|name_MAI=[[1. FSV Mainz 05|Mainz 05]]
+|name_MÖN=[[Borussia Mönchengladbach]]
+|name_MUN=[[FC Bayern Munich|Bayern Munich]]
+|name_PAD=[[SC Paderborn 07|SC Paderborn]]
+|name_SCH=[[FC Schalke 04|Schalke 04]]
+|name_STU=[[VfB Stuttgart]]
+
+
+|show_limit=5
+|class_rules=1) Points; 2) Goal difference; 3) Goals scored; 4) Head-to-head aggregate results; 5) Head-to-head away goals scored; 6) Away goals scored; 7) Play-off at neutral site.<br>(Rules 4–6 only apply after all home-and-away matches have been played between the tied teams. Rule 7 only applies after the comple
+== Ligue 1
+|main|style=WDL
+|source=[https://ligue1.com/en/competitions/ligue1mcdonalds/standings Ligue 1]
+
+
+|auto_generate_standings=y
+|ranking_criteria=pts, gd, h2h_pts, h2h_gd, gf, w, aw
+|h2h_after_complete=yes
+
+
+|name_ANG = [[Angers SCO|Angers]]
+|name_AUX = [[AJ Auxerre|Auxerre]]
+|name_BRE = [[Stade Brestois 29|Brest]]
+|name_LEH = [[Le Havre AC|Le Havre]]
+|name_LMA = [[Le Mans FC|Le Mans]]
+|name_LEN = [[RC Lens|Lens]]
+|name_LIL = [[Lille OSC|Lille]]
+|name_LOR = [[FC Lorient|Lorient]]
+|name_OL  = [[Olympique Lyonnais|Lyon]]
+|name_OM  = [[Olympique de Marseille|Marseille]]
+|name_ASM = [[AS Monaco FC|Monaco]]
+|name_NIC = [[OGC Nice|Nice]]
+|name_PFC = [[Paris FC]]
+|name_PSG = [[Paris Saint-Germain FC|Paris Saint-Germain]]
+|name_REN = [[Stade Rennais FC|Rennes]]
+|name_STR = [[RC Strasbourg Alsace|Strasbourg]]
+|name_TFC = [[Toulouse FC|Toulouse]]
+|name_TRO = [[ES Troyes AC|Troyes]]
+
+
+|show_limit=5
+|class_rules=1) Points; 2) Goal difference; 3) Head-to-head points; 4) Head-to-head goal difference; 5) Goals scored; 6) Wins; 7) Away wins; 8) Fair-play points; 9) Drawing of lots.<br>(Note: Head-to-head record is used only after all the matches between the teams in question have been played).<ref>{{c

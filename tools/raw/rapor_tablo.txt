@@ -1,7 +1,7 @@
 Trendyol Süper Lig tablosu: 18 takim, guncelleme: 14 December 2026
 Trendyol 1. Lig tablosu: 20 takim, guncelleme: 6 December 2026
-Premier League tablosu: 0 takim, guncelleme: 14 December 2026
-La Liga tablosu: 0 takim, guncelleme: 14 December 2026
-Serie A tablosu: 0 takim, guncelleme: 18 December 2026
-Bundesliga tablosu: 0 takim, guncelleme: 18 December 2026
-Ligue 1 tablosu: 0 takim, guncelleme: 13 December 2026
+Premier League tablosu: 20 takim, guncelleme: 14 December 2026
+La Liga tablosu: 20 takim, guncelleme: 14 December 2026
+Serie A tablosu: 20 takim, guncelleme: 18 December 2026
+Bundesliga tablosu: 18 takim, guncelleme: 18 December 2026
+Ligue 1 tablosu: 18 takim, guncelleme: 13 December 2026

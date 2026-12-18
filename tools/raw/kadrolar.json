@@ -8540,12 +8540,12 @@
      "kod": "BAT",
      "sayfa": "Batman Petrolspor",
      "ad": "Batman Petrolspor",
-     "g": 0,
-     "b": 0,
-     "m": 0,
-     "ag": 0,
-     "yg": 0,
-     "ek": 0
+     "ek": 0,
+     "g": 6,
+     "b": 3,
+     "m": 3,
+     "ag": 24,
+     "yg": 20
     },
     {
      "kod": "BOD",
@@ -8595,12 +8595,12 @@
      "kod": "FKG",
      "sayfa": "Fatih Karagümrük S.K.",
      "ad": "Fatih Karagümrük",
-     "g": 0,
-     "b": 0,
-     "m": 0,
-     "ag": 0,
-     "yg": 0,
-     "ek": 0
+     "ek": 0,
+     "g": 4,
+     "b": 3,
+     "m": 4,
+     "ag": 15,
+     "yg": 12
     },
     {
      "kod": "IĞD",
@@ -13069,7 +13069,228 @@
   ],
   "tablo": {
    "guncelleme": "14 December 2026",
-   "satirlar": []
+   "satirlar": [
+    {
+     "kod": "ARS",
+     "sayfa": "Arsenal F.C.",
+     "ad": "Arsenal",
+     "ek": 0,
+     "g": 10,
+     "b": 4,
+     "m": 1,
+     "ag": 25,
+     "yg": 12
+    },
+    {
+     "kod": "AVL",
+     "sayfa": "Aston Villa F.C.",
+     "ad": "Aston Villa",
+     "ek": 0,
+     "g": 5,
+     "b": 7,
+     "m": 3,
+     "ag": 27,
+     "yg": 23
+    },
+    {
+     "kod": "BOU",
+     "sayfa": "AFC Bournemouth",
+     "ad": "Bournemouth",
+     "ek": 0,
+     "g": 6,
+     "b": 4,
+     "m": 5,
+     "ag": 21,
+     "yg": 21
+    },
+    {
+     "kod": "BRE",
+     "sayfa": "Brentford F.C.",
+     "ad": "Brentford",
+     "ek": 0,
+     "g": 6,
+     "b": 7,
+     "m": 2,
+     "ag": 28,
+     "yg": 13
+    },
+    {
+     "kod": "BHA",
+     "sayfa": "Brighton & Hove Albion F.C.",
+     "ad": "Brighton & Hove Albion",
+     "ek": 0,
+     "g": 8,
+     "b": 3,
+     "m": 4,
+     "ag": 28,
+     "yg": 11
+    },
+    {
+     "kod": "CHE",
+     "sayfa": "Chelsea F.C.",
+     "ad": "Chelsea",
+     "ek": 0,
+     "g": 7,
+     "b": 2,
+     "m": 6,
+     "ag": 30,
+     "yg": 27
+    },
+    {
+     "kod": "COV",
+     "sayfa": "Coventry City F.C.",
+     "ad": "Coventry City",
+     "ek": 0,
+     "g": 5,
+     "b": 0,
+     "m": 10,
+     "ag": 16,
+     "yg": 33
+    },
+    {
+     "kod": "CRY",
+     "sayfa": "Crystal Palace F.C.",
+     "ad": "Crystal Palace",
+     "ek": 0,
+     "g": 3,
+     "b": 2,
+     "m": 10,
+     "ag": 20,
+     "yg": 36
+    },
+    {
+     "kod": "EVE",
+     "sayfa": "Everton F.C.",
+     "ad": "Everton",
+     "ek": 0,
+     "g": 4,
+     "b": 6,
+     "m": 5,
+     "ag": 17,
+     "yg": 21
+    },
+    {
+     "kod": "FUL",
+     "sayfa": "Fulham F.C.",
+     "ad": "Fulham",
+     "ek": 0,
+     "g": 2,
+     "b": 7,
+     "m": 6,
+     "ag": 15,
+     "yg": 20
+    },
+    {
+     "kod": "HUL",
+     "sayfa": "Hull City A.F.C.",
+     "ad": "Hull City",
+     "ek": 0,
+     "g": 6,
+     "b": 6,
+     "m": 3,
+     "ag": 21,
+     "yg": 14
+    },
+    {
+     "kod": "IPS",
+     "sayfa": "Ipswich Town F.C.",
+     "ad": "Ipswich Town",
+     "ek": 0,
+     "g": 3,
+     "b": 3,
+     "m": 9,
+     "ag": 18,
+     "yg": 31
+    },
+    {
+     "kod": "LEE",
+     "sayfa": "Leeds United F.C.",
+     "ad": "Leeds United",
+     "ek": 0,
+     "g": 6,
+     "b": 6,
+     "m": 3,
+     "ag": 19,
+     "yg": 12
+    },
+    {
+     "kod": "LIV",
+     "sayfa": "Liverpool F.C.",
+     "ad": "Liverpool",
+     "ek": 0,
+     "g": 7,
+     "b": 5,
+     "m": 3,
+     "ag": 21,
+     "yg": 15
+    },
+    {
+     "kod": "MCI",
+     "sayfa": "Manchester City F.C.",
+     "ad": "Manchester City",
+     "ek": 0,
+     "g": 8,
+     "b": 4,
+     "m": 3,
+     "ag": 30,
+     "yg": 20
+    },
+    {
+     "kod": "MUN",
+     "sayfa": "Manchester United F.C.",
+     "ad": "Manchester United",
+     "ek": 0,
+     "g": 2,
+     "b": 5,
+     "m": 8,
+     "ag": 19,
+     "yg": 32
+    },
+    {
+     "kod": "NEW",
+     "sayfa": "Newcastle United F.C.",
+     "ad": "Newcastle United",
+     "ek": 0,
+     "g": 6,
+     "b": 4,
+     "m": 5,
+     "ag": 21,
+     "yg": 20
+    },
+    {
+     "kod": "NFO",
+     "sayfa": "Nottingham Forest F.C.",
+     "ad": "Nottingham Forest",
+     "ek": 0,
+     "g": 3,
+     "b": 6,
+     "m": 6,
+     "ag": 15,
+     "yg": 20
+    },
+    {
+     "kod": "SUN",
+     "sayfa": "Sunderland A.F.C.",
+     "ad": "Sunderland",
+     "ek": 0,
+     "g": 3,
+     "b": 4,
+     "m": 8,
+     "ag": 12,
+     "yg": 23
+    },
+    {
+     "kod": "TOT",
+     "sayfa": "Tottenham Hotspur F.C.",
+     "ad": "Tottenham Hotspur",
+     "ek": 0,
+     "g": 5,
+     "b": 5,
+     "m": 5,
+     "ag": 16,
+     "yg": 15
+    }
+   ]
   }
  },
  "ESP": {
@@ -17131,7 +17352,228 @@
   ],
   "tablo": {
    "guncelleme": "14 December 2026",
-   "satirlar": []
+   "satirlar": [
+    {
+     "kod": "ALA",
+     "sayfa": "Deportivo Alavés",
+     "ad": "Alavés",
+     "ek": 0,
+     "g": 5,
+     "b": 6,
+     "m": 5,
+     "ag": 25,
+     "yg": 24
+    },
+    {
+     "kod": "ATH",
+     "sayfa": "Athletic Bilbao",
+     "ad": "Athletic Bilbao",
+     "ek": 0,
+     "g": 6,
+     "b": 6,
+     "m": 4,
+     "ag": 26,
+     "yg": 17
+    },
+    {
+     "kod": "ATM",
+     "sayfa": "Atlético Madrid",
+     "ad": "Atlético Madrid",
+     "ek": 0,
+     "g": 11,
+     "b": 2,
+     "m": 4,
+     "ag": 37,
+     "yg": 22
+    },
+    {
+     "kod": "BAR",
+     "sayfa": "FC Barcelona",
+     "ad": "Barcelona",
+     "ek": 0,
+     "g": 16,
+     "b": 0,
+     "m": 1,
+     "ag": 68,
+     "yg": 18
+    },
+    {
+     "kod": "CEL",
+     "sayfa": "RC Celta de Vigo",
+     "ad": "Celta Vigo",
+     "ek": 0,
+     "g": 2,
+     "b": 8,
+     "m": 6,
+     "ag": 14,
+     "yg": 19
+    },
+    {
+     "kod": "DEP",
+     "sayfa": "Deportivo de A Coruña",
+     "ad": "Deportivo A Coruña",
+     "ek": 0,
+     "g": 4,
+     "b": 7,
+     "m": 5,
+     "ag": 20,
+     "yg": 24
+    },
+    {
+     "kod": "ELC",
+     "sayfa": "Elche CF",
+     "ad": "Elche",
+     "ek": 0,
+     "g": 2,
+     "b": 6,
+     "m": 8,
+     "ag": 17,
+     "yg": 26
+    },
+    {
+     "kod": "ESP",
+     "sayfa": "RCD Espanyol",
+     "ad": "Espanyol",
+     "ek": 0,
+     "g": 4,
+     "b": 6,
+     "m": 6,
+     "ag": 17,
+     "yg": 17
+    },
+    {
+     "kod": "GET",
+     "sayfa": "Getafe CF",
+     "ad": "Getafe",
+     "ek": 0,
+     "g": 3,
+     "b": 4,
+     "m": 9,
+     "ag": 8,
+     "yg": 26
+    },
+    {
+     "kod": "LEV",
+     "sayfa": "Levante UD",
+     "ad": "Levante",
+     "ek": 0,
+     "g": 2,
+     "b": 7,
+     "m": 7,
+     "ag": 22,
+     "yg": 30
+    },
+    {
+     "kod": "MAL",
+     "sayfa": "Málaga CF",
+     "ad": "Málaga",
+     "ek": 0,
+     "g": 0,
+     "b": 5,
+     "m": 11,
+     "ag": 13,
+     "yg": 40
+    },
+    {
+     "kod": "OSA",
+     "sayfa": "CA Osasuna",
+     "ad": "Osasuna",
+     "ek": 0,
+     "g": 5,
+     "b": 4,
+     "m": 7,
+     "ag": 16,
+     "yg": 29
+    },
+    {
+     "kod": "RAC",
+     "sayfa": "Racing de Santander",
+     "ad": "Racing Santander",
+     "ek": 0,
+     "g": 6,
+     "b": 3,
+     "m": 7,
+     "ag": 25,
+     "yg": 36
+    },
+    {
+     "kod": "RAY",
+     "sayfa": "Rayo Vallecano",
+     "ad": "Rayo Vallecano",
+     "ek": 0,
+     "g": 5,
+     "b": 3,
+     "m": 8,
+     "ag": 18,
+     "yg": 30
+    },
+    {
+     "kod": "BET",
+     "sayfa": "Real Betis",
+     "ad": "Real Betis",
+     "ek": 0,
+     "g": 9,
+     "b": 4,
+     "m": 3,
+     "ag": 28,
+     "yg": 23
+    },
+    {
+     "kod": "RMA",
+     "sayfa": "Real Madrid CF",
+     "ad": "Real Madrid",
+     "ek": 0,
+     "g": 13,
+     "b": 1,
+     "m": 3,
+     "ag": 44,
+     "yg": 14
+    },
+    {
+     "kod": "RSO",
+     "sayfa": "Real Sociedad",
+     "ad": "Real Sociedad",
+     "ek": 0,
+     "g": 8,
+     "b": 1,
+     "m": 8,
+     "ag": 28,
+     "yg": 34
+    },
+    {
+     "kod": "SEV",
+     "sayfa": "Sevilla FC",
+     "ad": "Sevilla",
+     "ek": 0,
+     "g": 7,
+     "b": 5,
+     "m": 4,
+     "ag": 28,
+     "yg": 23
+    },
+    {
+     "kod": "VAL",
+     "sayfa": "Valencia CF",
+     "ad": "Valencia",
+     "ek": 0,
+     "g": 4,
+     "b": 5,
+     "m": 7,
+     "ag": 15,
+     "yg": 23
+    },
+    {
+     "kod": "VIL",
+     "sayfa": "Villarreal CF",
+     "ad": "Villarreal",
+     "ek": 0,
+     "g": 7,
+     "b": 3,
+     "m": 6,
+     "ag": 26,
+     "yg": 20
+    }
+   ]
   }
  },
  "ITA": {
@@ -21438,7 +21880,228 @@
   ],
   "tablo": {
    "guncelleme": "18 December 2026",
-   "satirlar": []
+   "satirlar": [
+    {
+     "kod": "ATA",
+     "sayfa": "Atalanta BC",
+     "ad": "Atalanta",
+     "ek": 0,
+     "g": 6,
+     "b": 4,
+     "m": 5,
+     "ag": 28,
+     "yg": 27
+    },
+    {
+     "kod": "BOL",
+     "sayfa": "Bologna FC 1909",
+     "ad": "Bologna",
+     "ek": 0,
+     "g": 6,
+     "b": 4,
+     "m": 5,
+     "ag": 19,
+     "yg": 17
+    },
+    {
+     "kod": "CAG",
+     "sayfa": "Cagliari Calcio",
+     "ad": "Cagliari",
+     "ek": 0,
+     "g": 5,
+     "b": 2,
+     "m": 8,
+     "ag": 11,
+     "yg": 21
+    },
+    {
+     "kod": "COM",
+     "sayfa": "Como 1907",
+     "ad": "Como",
+     "ek": 0,
+     "g": 10,
+     "b": 2,
+     "m": 3,
+     "ag": 25,
+     "yg": 13
+    },
+    {
+     "kod": "FIO",
+     "sayfa": "ACF Fiorentina",
+     "ad": "Fiorentina",
+     "ek": 0,
+     "g": 3,
+     "b": 3,
+     "m": 9,
+     "ag": 20,
+     "yg": 31
+    },
+    {
+     "kod": "FRO",
+     "sayfa": "Frosinone Calcio",
+     "ad": "Frosinone",
+     "ek": 0,
+     "g": 8,
+     "b": 3,
+     "m": 5,
+     "ag": 37,
+     "yg": 32
+    },
+    {
+     "kod": "GEN",
+     "sayfa": "Genoa CFC",
+     "ad": "Genoa",
+     "ek": 0,
+     "g": 5,
+     "b": 2,
+     "m": 8,
+     "ag": 15,
+     "yg": 25
+    },
+    {
+     "kod": "INT",
+     "sayfa": "Inter Milan",
+     "ad": "Inter Milan",
+     "ek": 0,
+     "g": 10,
+     "b": 4,
+     "m": 1,
+     "ag": 43,
+     "yg": 24
+    },
+    {
+     "kod": "JUV",
+     "sayfa": "Juventus FC",
+     "ad": "Juventus",
+     "ek": 0,
+     "g": 7,
+     "b": 3,
+     "m": 5,
+     "ag": 24,
+     "yg": 17
+    },
+    {
+     "kod": "LAZ",
+     "sayfa": "SS Lazio",
+     "ad": "Lazio",
+     "ek": 0,
+     "g": 13,
+     "b": 3,
+     "m": 0,
+     "ag": 40,
+     "yg": 15
+    },
+    {
+     "kod": "LEC",
+     "sayfa": "US Lecce",
+     "ad": "Lecce",
+     "ek": 0,
+     "g": 4,
+     "b": 1,
+     "m": 10,
+     "ag": 14,
+     "yg": 28
+    },
+    {
+     "kod": "MIL",
+     "sayfa": "AC Milan",
+     "ad": "AC Milan",
+     "ek": 0,
+     "g": 10,
+     "b": 4,
+     "m": 1,
+     "ag": 31,
+     "yg": 15
+    },
+    {
+     "kod": "MON",
+     "sayfa": "AC Monza",
+     "ad": "Monza",
+     "ek": 0,
+     "g": 5,
+     "b": 1,
+     "m": 9,
+     "ag": 24,
+     "yg": 30
+    },
+    {
+     "kod": "NAP",
+     "sayfa": "SSC Napoli",
+     "ad": "Napoli",
+     "ek": 0,
+     "g": 5,
+     "b": 5,
+     "m": 5,
+     "ag": 20,
+     "yg": 16
+    },
+    {
+     "kod": "PAR",
+     "sayfa": "Parma Calcio 1913",
+     "ad": "Parma",
+     "ek": 0,
+     "g": 3,
+     "b": 2,
+     "m": 10,
+     "ag": 11,
+     "yg": 26
+    },
+    {
+     "kod": "ROM",
+     "sayfa": "AS Roma",
+     "ad": "Roma",
+     "ek": 0,
+     "g": 10,
+     "b": 3,
+     "m": 2,
+     "ag": 41,
+     "yg": 14
+    },
+    {
+     "kod": "SAS",
+     "sayfa": "US Sassuolo Calcio",
+     "ad": "Sassuolo",
+     "ek": 0,
+     "g": 3,
+     "b": 3,
+     "m": 9,
+     "ag": 18,
+     "yg": 33
+    },
+    {
+     "kod": "TOR",
+     "sayfa": "Torino FC",
+     "ad": "Torino",
+     "ek": 0,
+     "g": 4,
+     "b": 4,
+     "m": 7,
+     "ag": 21,
+     "yg": 25
+    },
+    {
+     "kod": "UDI",
+     "sayfa": "Udinese Calcio",
+     "ad": "Udinese",
+     "ek": 0,
+     "g": 2,
+     "b": 3,
+     "m": 10,
+     "ag": 16,
+     "yg": 33
+    },
+    {
+     "kod": "VEN",
+     "sayfa": "Venezia FC",
+     "ad": "Venezia",
+     "ek": 0,
+     "g": 3,
+     "b": 2,
+     "m": 10,
+     "ag": 10,
+     "yg": 26
+    }
+   ]
   }
  },
  "GER": {
@@ -25316,7 +25979,206 @@
   ],
   "tablo": {
    "guncelleme": "18 December 2026",
-   "satirlar": []
+   "satirlar": [
+    {
+     "kod": "AUG",
+     "sayfa": "FC Augsburg",
+     "ad": "FC Augsburg",
+     "ek": 0,
+     "g": 4,
+     "b": 3,
+     "m": 5,
+     "ag": 29,
+     "yg": 25
+    },
+    {
+     "kod": "UNB",
+     "sayfa": "1. FC Union Berlin",
+     "ad": "Union Berlin",
+     "ek": 0,
+     "g": 1,
+     "b": 3,
+     "m": 8,
+     "ag": 10,
+     "yg": 31
+    },
+    {
+     "kod": "BRE",
+     "sayfa": "SV Werder Bremen",
+     "ad": "Werder Bremen",
+     "ek": 0,
+     "g": 5,
+     "b": 2,
+     "m": 5,
+     "ag": 21,
+     "yg": 21
+    },
+    {
+     "kod": "DOR",
+     "sayfa": "Borussia Dortmund",
+     "ad": "Borussia Dortmund",
+     "ek": 0,
+     "g": 8,
+     "b": 3,
+     "m": 1,
+     "ag": 22,
+     "yg": 11
+    },
+    {
+     "kod": "ELV",
+     "sayfa": "SV Elversberg",
+     "ad": "SV Elversberg",
+     "ek": 0,
+     "g": 5,
+     "b": 1,
+     "m": 5,
+     "ag": 22,
+     "yg": 19
+    },
+    {
+     "kod": "FRA",
+     "sayfa": "Eintracht Frankfurt",
+     "ad": "Eintracht Frankfurt",
+     "ek": 0,
+     "g": 4,
+     "b": 4,
+     "m": 3,
+     "ag": 19,
+     "yg": 23
+    },
+    {
+     "kod": "FRE",
+     "sayfa": "SC Freiburg",
+     "ad": "SC Freiburg",
+     "ek": 0,
+     "g": 7,
+     "b": 3,
+     "m": 2,
+     "ag": 23,
+     "yg": 14
+    },
+    {
+     "kod": "HAM",
+     "sayfa": "Hamburger SV",
+     "ad": "Hamburger SV",
+     "ek": 0,
+     "g": 3,
+     "b": 1,
+     "m": 7,
+     "ag": 8,
+     "yg": 26
+    },
+    {
+     "kod": "HOF",
+     "sayfa": "TSG 1899 Hoffenheim",
+     "ad": "TSG Hoffenheim",
+     "ek": 0,
+     "g": 4,
+     "b": 1,
+     "m": 6,
+     "ag": 16,
+     "yg": 20
+    },
+    {
+     "kod": "KÖL",
+     "sayfa": "1. FC Köln",
+     "ad": "1. FC Köln",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "LEI",
+     "sayfa": "RB Leipzig",
+     "ad": "RB Leipzig",
+     "ek": 0,
+     "g": 6,
+     "b": 1,
+     "m": 4,
+     "ag": 32,
+     "yg": 19
+    },
+    {
+     "kod": "LEV",
+     "sayfa": "Bayer 04 Leverkusen",
+     "ad": "Bayer Leverkusen",
+     "ek": 0,
+     "g": 7,
+     "b": 1,
+     "m": 3,
+     "ag": 27,
+     "yg": 17
+    },
+    {
+     "kod": "MAI",
+     "sayfa": "1. FSV Mainz 05",
+     "ad": "Mainz 05",
+     "ek": 0,
+     "g": 4,
+     "b": 1,
+     "m": 7,
+     "ag": 21,
+     "yg": 25
+    },
+    {
+     "kod": "MÖN",
+     "sayfa": "Borussia Mönchengladbach",
+     "ad": "Borussia Mönchengladbach",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "MUN",
+     "sayfa": "FC Bayern Munich",
+     "ad": "Bayern Munich",
+     "ek": 0,
+     "g": 8,
+     "b": 4,
+     "m": 1,
+     "ag": 33,
+     "yg": 12
+    },
+    {
+     "kod": "PAD",
+     "sayfa": "SC Paderborn 07",
+     "ad": "SC Paderborn",
+     "ek": 0,
+     "g": 3,
+     "b": 3,
+     "m": 6,
+     "ag": 17,
+     "yg": 21
+    },
+    {
+     "kod": "SCH",
+     "sayfa": "FC Schalke 04",
+     "ad": "Schalke 04",
+     "ek": 0,
+     "g": 2,
+     "b": 3,
+     "m": 7,
+     "ag": 9,
+     "yg": 21
+    },
+    {
+     "kod": "STU",
+     "sayfa": "VfB Stuttgart",
+     "ad": "VfB Stuttgart",
+     "ek": 0,
+     "g": 4,
+     "b": 2,
+     "m": 5,
+     "ag": 15,
+     "yg": 19
+    }
+   ]
   }
  },
  "FRA": {
@@ -28928,7 +29790,206 @@
   ],
   "tablo": {
    "guncelleme": "13 December 2026",
-   "satirlar": []
+   "satirlar": [
+    {
+     "kod": "ANG",
+     "sayfa": "Angers SCO",
+     "ad": "Angers",
+     "ek": 0,
+     "g": 3,
+     "b": 2,
+     "m": 9,
+     "ag": 13,
+     "yg": 30
+    },
+    {
+     "kod": "AUX",
+     "sayfa": "AJ Auxerre",
+     "ad": "Auxerre",
+     "ek": 0,
+     "g": 3,
+     "b": 4,
+     "m": 7,
+     "ag": 16,
+     "yg": 29
+    },
+    {
+     "kod": "BRE",
+     "sayfa": "Stade Brestois 29",
+     "ad": "Brest",
+     "ek": 0,
+     "g": 6,
+     "b": 3,
+     "m": 5,
+     "ag": 23,
+     "yg": 17
+    },
+    {
+     "kod": "LEH",
+     "sayfa": "Le Havre AC",
+     "ad": "Le Havre",
+     "ek": 0,
+     "g": 2,
+     "b": 2,
+     "m": 10,
+     "ag": 14,
+     "yg": 28
+    },
+    {
+     "kod": "LMA",
+     "sayfa": "Le Mans FC",
+     "ad": "Le Mans",
+     "ek": 0,
+     "g": 3,
+     "b": 6,
+     "m": 5,
+     "ag": 17,
+     "yg": 24
+    },
+    {
+     "kod": "LEN",
+     "sayfa": "RC Lens",
+     "ad": "Lens",
+     "ek": 0,
+     "g": 6,
+     "b": 2,
+     "m": 6,
+     "ag": 25,
+     "yg": 20
+    },
+    {
+     "kod": "LIL",
+     "sayfa": "Lille OSC",
+     "ad": "Lille",
+     "ek": 0,
+     "g": 6,
+     "b": 4,
+     "m": 4,
+     "ag": 16,
+     "yg": 13
+    },
+    {
+     "kod": "LOR",
+     "sayfa": "FC Lorient",
+     "ad": "Lorient",
+     "ek": 0,
+     "g": 6,
+     "b": 4,
+     "m": 4,
+     "ag": 14,
+     "yg": 11
+    },
+    {
+     "kod": "OL",
+     "sayfa": "Olympique Lyonnais",
+     "ad": "Lyon",
+     "ek": 0,
+     "g": 7,
+     "b": 2,
+     "m": 5,
+     "ag": 20,
+     "yg": 15
+    },
+    {
+     "kod": "OM",
+     "sayfa": "Olympique de Marseille",
+     "ad": "Marseille",
+     "ek": -1,
+     "g": 9,
+     "b": 0,
+     "m": 5,
+     "ag": 29,
+     "yg": 18
+    },
+    {
+     "kod": "ASM",
+     "sayfa": "AS Monaco FC",
+     "ad": "Monaco",
+     "ek": 0,
+     "g": 6,
+     "b": 5,
+     "m": 3,
+     "ag": 21,
+     "yg": 18
+    },
+    {
+     "kod": "NIC",
+     "sayfa": "OGC Nice",
+     "ad": "Nice",
+     "ek": 0,
+     "g": 6,
+     "b": 2,
+     "m": 6,
+     "ag": 22,
+     "yg": 19
+    },
+    {
+     "kod": "PFC",
+     "sayfa": "Paris FC",
+     "ad": "Paris FC",
+     "ek": 0,
+     "g": 7,
+     "b": 3,
+     "m": 4,
+     "ag": 21,
+     "yg": 13
+    },
+    {
+     "kod": "PSG",
+     "sayfa": "Paris Saint-Germain FC",
+     "ad": "Paris Saint-Germain",
+     "ek": 0,
+     "g": 11,
+     "b": 2,
+     "m": 1,
+     "ag": 31,
+     "yg": 12
+    },
+    {
+     "kod": "REN",
+     "sayfa": "Stade Rennais FC",
+     "ad": "Rennes",
+     "ek": 0,
+     "g": 7,
+     "b": 2,
+     "m": 5,
+     "ag": 32,
+     "yg": 30
+    },
+    {
+     "kod": "STR",
+     "sayfa": "RC Strasbourg Alsace",
+     "ad": "Strasbourg",
+     "ek": 0,
+     "g": 4,
+     "b": 1,
+     "m": 9,
+     "ag": 21,
+     "yg": 27
+    },
+    {
+     "kod": "TFC",
+     "sayfa": "Toulouse FC",
+     "ad": "Toulouse",
+     "ek": 0,
+     "g": 4,
+     "b": 6,
+     "m": 4,
+     "ag": 20,
+     "yg": 20
+    },
+    {
+     "kod": "TRO",
+     "sayfa": "ES Troyes AC",
+     "ad": "Troyes",
+     "ek": 0,
+     "g": 4,
+     "b": 2,
+     "m": 8,
+     "ag": 13,
+     "yg": 24
+    }
+   ]
   }
  }
 }
