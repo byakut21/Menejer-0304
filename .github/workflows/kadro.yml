@@ -2,9 +2,13 @@ name: Kadrolari Guncelle (Wikipedia)
 
 on:
   workflow_dispatch:
+    inputs:
+      mod:
+        description: 'tam = kadrolar + tablolar, tablo = sadece puan tablolari'
+        default: 'tam'
   push:
     branches: [ main ]
-    paths: [ 'tools/scrape_wiki.py', 'tools/ligler.json' ]
+    paths: [ 'tools/scrape_wiki.py', 'tools/ligler.json', 'tools/.tetik' ]
 
 permissions:
   contents: write
@@ -18,7 +22,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Wikipedia kadrolarini cek
-        run: python3 tools/scrape_wiki.py
+        run: |
+          if [ "${{ github.event.inputs.mod }}" = "tablo" ] || grep -q tablo tools/.tetik 2>/dev/null; then
+            python3 tools/scrape_wiki.py --tablo
+          else
+            python3 tools/scrape_wiki.py
+          fi
       - name: Sonuclari commit et
         run: |
           git config user.name "kadro-botu"
