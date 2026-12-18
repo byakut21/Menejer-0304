@@ -1,0 +1,47 @@
+name: APK Derle
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Veri dosyasını üret
+        run: python3 tools/build_data.py
+
+      - name: APK derle
+        run: gradle assembleRelease --no-daemon
+
+      - name: APK'yı adlandır
+        run: cp app/build/outputs/apk/release/app-release.apk Menajer0304.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Menajer0304-apk
+          path: Menajer0304.apk
+
+      - name: GitHub Release'e yükle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete son-surum --yes --cleanup-tag || true
+          gh release create son-surum Menajer0304.apk \
+            --title "Menajer 03/04 - son sürüm (build ${{ github.run_number }})" \
+            --notes "Telefondan indirip kurabilirsin. Kaynak commit: ${{ github.sha }}"

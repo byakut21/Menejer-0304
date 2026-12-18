@@ -1,0 +1,488 @@
+# id|Takim|Kisa|Sehir|Stad|Teknik Direktor|Guc|Renk1|Renk2|Butce(mEUR)
+#GS|Galatasaray|GS|Istanbul|Rams Park|Okan Buruk|79|#A90432|#FDB912|60
+1|GK|TUR|Uğurcan Çakır
+3|DF|FRA|Chadaille Bitshiabu
+4|DF|SEN|Ismail Jakobs
+5|MF|TUR|Eyüp Aydın
+6|DF|COL|Davinson Sánchez
+7|DF|HUN|Roland Sallai
+8|MF|BRA|Gabriel Sara
+10|FW|GER|Leroy Sané
+11|FW|TUR|Yunus Akgün
+17|DF|TUR|Eren Elmalı
+18|MF|FRA|Lesley Ugochukwu
+19|GK|TUR|Günay Güvenç
+20|MF|GER|İlkay Gündoğan
+21|FW|TUR|Deniz Gül
+23|DF|TUR|Kaan Ayhan
+24|GK|TUR|Jankat Yılmaz
+27|FW|POR|Rafael Leão
+29|MF|ARG|Armando Güner
+34|MF|URU|Lucas Torreira
+42|DF|TUR|Abdülkerim Bardakcı
+45|FW|NGR|Victor Osimhen
+53|FW|TUR|Barış Yılmaz
+60|GK|TUR|Arda Yılmaz
+62|FW|TUR|Ada Yüzgeç
+73|MF|TUR|Berat Luş
+74|MF|GBS|Renato Nhaga
+83|MF|RUS|Aleksey Batrakov
+88|DF|MKD|Kazımcan Karataş
+90|DF|CIV|Wilfried Singo
+91|DF|TUR|Arda Ünyay
+99|MF|GAB|Mario Lemina
+#FB|Fenerbahçe|FB|Istanbul|Chobani Stadyumu|Dirk Kuyt|79|#002D72|#FFED00|60
+3|DF|ENG|Archie Brown
+5|MF|TUR|İsmail Yüksek
+6|MF|FRA|Mattéo Guendouzi
+7|FW|TUR|Kerem Aktürkoğlu
+8|MF|TUR|Mert Hakan Yandaş
+9|FW|BEL|Romelu Lukaku
+10|MF|ESP|Marco Asensio
+11|FW|ENG|Mason Greenwood
+13|GK|TUR|Tarık Çetin
+14|DF|TUR|Yiğit Demir
+15|DF|NED|Nathan Aké
+17|MF|TUR|İrfan Kahveci
+18|DF|TUR|Mert Müldür
+19|FW|KOS|Vedat Muriqi
+21|DF|GHA|Kojo Peprah Oppong
+22|DF|TUR|Levent Mercan
+24|DF|NED|Jayden Oosterwolde
+27|DF|POR|Nélson Semedo
+28|MF|TUR|Bartuğ Elmaz
+30|FW|SEN|Amara Diouf
+31|GK|BRA|Ederson
+34|GK|TUR|Mert Günok
+37|DF|SVK|Milan Škriniar
+45|FW|MLI|Dorgeles Nene
+70|FW|TUR|Oğuz Aydın
+77|DF|SRB|Ognjen Mimović
+91|MF|FRA|N'Golo Kanté
+#BJK|Beşiktaş|BJK|Istanbul|Tüpraş Stadyumu|Vincenzo Italiano|77|#000000|#FFFFFF|45
+1|GK|GER|Alexander Nübel
+4|MF|NGA|Wilfred Ndidi
+6|MF|TUR|Salih Özcan
+7|FW|KOS|Milot Rashica
+8|MF|TUR|Kartal Yılmaz
+9|FW|KOR|Oh Hyeon-gyu
+10|MF|TUR|Orkun Kökçü
+11|DF|FRA|Kassoum Ouattara
+12|DF|CIV|Emmanuel Agbadou
+15|MF|BEN|Junior Olaitan
+17|FW|NED|Ernest Poku
+18|MF|CZE|Václav Černý
+19|MF|BEL|Leandro Trossard
+21|MF|ITA|Fabio Miretti
+22|DF|GER|Taylan Bulut
+23|FW|TUR|Mustafa Hekimoğlu
+28|FW|SRB|Dušan Vlahović
+29|FW|TUR|İlhan Fakılı
+33|DF|TUR|Rıdvan Yılmaz
+35|DF|POR|Tiago Djaló
+50|DF|ROU|Ümit Akdağ
+53|DF|TUR|Emirhan Topçu
+58|DF|TUR|Yasin Özcan
+62|DF|PAN|Amir Murillo
+63|DF|TUR|Azem Yortaç
+66|MF|TUR|Ozan Sevim
+70|FW|TUR|Sami Bircan
+80|GK|TUR|Doğan Alemdar
+90|FW|TUR|Semih Kılıçsoy
+96|GK|TUR|Emir Yaşar
+#TS|Trabzonspor|TS|Trabzon|Papara Park|Thomas Reis|76|#7B1C2E|#5CB6E4|40
+1|GK|TUR|Ahmet Doğan Yıldırım
+3|MF|FRA|Batista Mendy
+4|DF|TUR|Samet Akaydin
+5|MF|TUR|Okay Yokuşlu
+6|MF|BRA|Fabinho
+7|MF|ALB|Ernest Muçi
+8|MF|MAR|Benjamin Bouchouari
+9|FW|GNB|Franculino
+10|FW|EGY|Mohamed Salah
+11|MF|TUR|Ozan Tufan
+14|FW|TUR|Umut Nayir
+15|DF|MNE|Stefan Savić
+17|MF|UKR|Ruslan Malinovskyi
+19|MF|TUR|Mustafa Eskihellaç
+20|DF|CPV|Wagner Pina
+24|GK|CMR|André Onana
+25|GK|TUR|Onuralp Çevikkan
+26|MF|FRA|Tim Jabol-Folcarelli
+27|DF|NGA|Chibuike Nwaiwu
+30|FW|NGA|Paul Onuachu
+39|DF|TUR|Cenk Özkacar
+44|DF|UKR|Arseniy Batagov
+55|DF|CPV|Sidny Lopes Cabral
+57|MF|TUR|Melih Kabasakal
+58|FW|TUR|Aral Şimşir
+70|FW|POR|Noah Saviolo
+77|MF|TUR|Metehan Mimaroğlu
+96|GK|TUR|Erol Can Çolak
+99|MF|TUR|Ali Habeşoğlu
+#AMED|Amedspor|AMD|Diyarbakir|Diyarbakır Stadyumu|Besnik Hasi|70|#00843D|#D2232A|12
+3|DF|TUR|Miraç Acer
+4|DF|SCO|David Bates
+5|DF|KOS|Lumbardh Dellova
+6|MF|AUT|Cem Üstündağ
+7|MF|KOS|Ermal Krasniqi
+8|MF|TUR|Furkan Soyalp
+10|FW|SUI|Samuel Ballet
+11|FW|NGR|Yira Sor
+17|DF|TUR|Umut Meraş
+18|MF|GER|Gökhan Gül
+19|FW|TUR|Muhammed Yıldırım
+21|DF|TUR|Mehmet Yeşil
+22|MF|MAD|Rayan Raveloson
+27|GK|TUR|Burak Bozan
+33|DF|GUI|Amadou Cissé
+40|GK|CIV|Alban Lafont
+45|FW|SEN|Mbaye Diagne
+47|DF|TUR|Kahraman Demirtaş
+74|FW|SYR|Mohamed Khalil
+77|FW|TUR|Dilhan Demir
+81|DF|TUR|Ali Turap Bülbül
+91|MF|ISR|Dia Saba
+93|MF|COM|Rayan Lutin
+97|MF|TUR|Berk Kızıldemir
+99|FW|NGR|Gift Orban
+#IBFK|Başakşehir|IBFK|Istanbul|Başakşehir Fatih Terim Stadyumu|Nuri Şahin|71|#F37021|#1D2E5C|18
+1|GK|TUR|Volkan Babacan
+3|DF|GHA|Jerome Opoku
+4|MF|TUR|Onur Ergün
+6|DF|TUR|Onur Bulut
+7|MF|TUR|Yusuf Sarı
+8|MF|CMR|Olivier Kemen
+9|FW|GER|Davie Selke
+10|MF|BIH|Edin Višća
+11|MF|UZB|Abbosbek Fayzullaev
+14|FW|UZB|Eldor Shomurodov
+15|DF|TUR|Hamza Güreler
+16|GK|TUR|Muhammed Şengezer
+17|FW|TUR|Umut Bozok
+18|MF|POL|Jakub Kałuziński
+19|MF|TUR|Berkay Özcan
+20|MF|GER|Umut Güneş
+21|DF|CIV|Christopher Opéri
+23|DF|TUR|Emin Bayram
+27|DF|SEN|Ousseynou Ba
+33|DF|POL|Michał Karbownik
+38|DF|GEO|Saba Kharebashvili
+42|DF|TUR|Ömer Ali Şahiner
+70|FW|DEN|Andreas Skov Olsen
+77|FW|CRO|Ivan Brnić
+91|FW|TUR|Bertuğ Yıldırım
+98|GK|TUR|Deniz Dilmen
+#KAS|Kasımpaşa|KAS|Istanbul|Recep Tayyip Erdoğan Stadyumu|Emre Belözoğlu|69|#1C3F94|#FFFFFF|10
+1|GK|GRE|Andreas Gianniotis
+2|DF|BRA|Cláudio Winck
+4|DF|TUN|Adem Arous
+6|MF|TUR|Burak Gültekin
+8|MF|POR|Cafú
+9|FW|TUR|Yusuf Barası
+10|FW|BIH|Haris Hajradinović
+11|MF|TUR|Ali Yavuz Kol
+12|DF|TUN|Mortadha Ben Ouanes
+16|MF|ISL|Andri Baldursson
+17|FW|TUR|Kubilay Kanatsızkuş
+20|DF|GHA|Nicholas Opoku
+21|DF|NED|Godfried Frimpong
+22|DF|TUR|Kamil Çörekçi
+23|FW|TUR|Cenk Tosun
+25|GK|TUR|Ali Emre Yanar
+26|MF|GER|Kerem Demirbay
+29|MF|TUR|Taylan Utku Aydın
+33|DF|TUR|Emre Taşdemir
+34|FW|MLI|Fousseni Diabaté
+47|DF|TUR|Berkay Muratoğlu
+61|GK|TUR|Ege Albayrak
+77|FW|SEN|Pape Habib Guèye
+#KOC|Kocaelispor|KOC|Kocaeli|Kocaeli Stadyumu|Selçuk İnan|68|#00843D|#000000|9
+1|GK|SRB|Aleksandar Jovanović
+2|DF|SUR|Anfernee Dijksteel
+3|DF|TUR|Muharrem Cinan
+5|DF|TUR|Emir Ortakaya
+6|DF|CRO|Matej Maglica
+7|FW|GHA|Dan Agyei
+9|FW|CRO|Bruno Petković
+10|MF|TUR|Berkan Kutlu
+14|MF|ANG|Show
+17|FW|TUR|Arda Özyar
+19|MF|TUR|Haydar Karataş
+20|MF|ESP|Mahamadou Susoho
+21|DF|MLI|Massadio Haïdara
+22|DF|TUR|Uğur Kaan Yıldız
+23|GK|TUR|Onurcan Piri
+26|FW|TUR|Metehan Altunbaş
+27|MF|TUR|Ege Bilim
+32|MF|GER|Makana Baku
+41|DF|TUR|Onur Öztonga
+75|MF|TUR|Tayfur Bingöl
+83|GK|TUR|Serhat Öztaşdelen
+97|FW|FRA|Florian Ayé
+99|FW|HON|Rigoberto Rivas
+#ERZ|Erzurumspor|ERZ|Erzurum|Kazım Karabekir Stadyumu|Serkan Özbalta|66|#0055A5|#FFFFFF|7
+1|GK|TUR|Ertuğrul Taşkıran
+2|DF|IRL|Festy Ebosele
+3|DF|TUR|Yakup Kırtay
+4|DF|KOS|Amar Gërxhaliu
+6|MF|BEL|Brandon Baiye
+8|MF|TUR|Sefa Akgün
+9|FW|SUR|Gyrano Kerk
+10|FW|TUR|Eren Tozlu
+15|DF|GEO|Guram Giorbelidze
+17|GK|TUR|Erkan Anapa
+18|DF|BIH|Nihad Mujakić
+19|FW|CIV|Ibrahim Diabate
+20|FW|POR|Miguel Cardoso
+21|MF|TUR|Emirhan Acar
+22|DF|TUR|Mustafa Yumlu
+23|DF|TUR|Cengizhan Bayrak
+25|DF|TUR|Ömer Arda Kara
+31|GK|CRO|Matija Orbanić
+42|MF|GHA|Elisha Owusu
+53|DF|TUR|Orhan Ovacıklı
+65|FW|CHI|Martín Rodríguez
+77|MF|GHA|Lawrence Agyekum
+90|FW|AZE|Nariman Akhundzade
+99|FW|TUR|Mustafa Fettahoğlu
+#COR|Çorum FK|COR|Corum|Çorum Şehir Stadyumu|Burak Yılmaz|67|#D2232A|#000000|9
+1|GK|BRA|Marcos Felipe
+2|DF|TUR|Çağlar Söyüncü
+3|MF|TUR|Berat Özdemir
+4|DF|TUR|Serdar Saatçı
+6|DF|CRO|Hrvoje Smolčić
+7|FW|TUR|Cengiz Ünder
+8|MF|NOR|Markus Karlsbakk
+9|FW|SEN|Mame Thiam
+10|MF|CIV|Mohamed Diomande
+11|DF|TUR|Gökhan Sazdağı
+15|DF|TUR|Arda Şengül
+16|MF|ANG|Fredy
+17|MF|TUR|Emircan Gürlük
+18|GK|TUR|Erhan Erentürk
+19|FW|VEN|Jesús Ramírez
+20|MF|ALB|Ylber Ramadani
+22|DF|TUR|Hüseyin Bulut
+23|FW|TUR|Hasanege Akdoğan
+24|DF|ROU|Andrei Borza
+26|MF|BIH|Ermin Mahmić
+30|MF|TUR|Ahmed Ildız
+45|FW|TUR|Furkan Çetinkaya
+54|GK|TUR|Arif Şimşir
+88|DF|TUR|Cemali Sertel
+89|FW|GRE|Alexandros Kyziridis
+#GOZ|Göztepe|GOZ|Izmir|Gürsel Aksel Stadyumu|Stanimir Stoilov|69|#FFD200|#D2232A|11
+1|GK|TUR|Arda Özçimen
+2|MF|ALB|Arda Okan Kurtulan
+3|DF|BRA|Allan Godói
+4|DF|TUR|Taha Altıkardeş
+5|MF|BRA|Rhaldney
+6|MF|ENG|Alex Matos
+7|FW|BRA|André Henrique
+8|MF|SUI|Alexis Antunes
+9|FW|BRA|Juan
+10|MF|TUR|Efkan Bekiroğlu
+12|DF|UAE|Richard Akonnor
+13|DF|TUR|Ege Yıldırım
+14|FW|TUR|Bekir Turaç Böke
+16|DF|TUR|Ogün Bayrak
+17|FW|TUR|Gökdeniz Bayrakdar
+18|MF|ENG|Tino Anjorin
+19|DF|GAM|Noah Sonko Sundberg
+20|DF|TAN|Novatus Miroshi
+21|GK|TUR|Nevzat Üzel
+22|FW|IRL|Sinclair Armstrong
+23|DF|TUR|Furkan Bayır
+25|GK|GEO|Luka Gugeshashvili
+26|DF|CMR|Malcom Bokele
+27|FW|JOR|Ibrahim Sabra
+39|FW|BRA|Janderson
+#ALA|Alanyaspor|ALA|Alanya|Alanya Oba Stadyumu|João Pereira|68|#F37021|#00843D|10
+1|GK|TUR|Mahmut Can Kara
+3|DF|POR|Nuno Lima
+4|DF|TUR|Bedirhan Özyurt
+5|DF|KOS|Fidan Aliti
+7|MF|TUR|İbrahim Kaya
+8|MF|TUR|Enes Keskin
+9|FW|TUN|Omar Ben Ali
+10|MF|ROU|Ianis Hagi
+11|MF|BRA|Ruan
+12|FW|COD|Meschak Elia
+14|MF|TUR|Emre Demir
+16|FW|KOR|Hwang Ui-jo
+17|FW|TUR|Arda Usluoğlu
+19|FW|CMR|Iván Cédric
+20|DF|TUR|Fatih Aksoy
+22|FW|ESP|Paolo Fernandes
+23|GK|TUR|Mert Bayram
+26|MF|TUR|İzzet Çelik
+32|MF|CIV|Arouna Soro
+42|MF|CGO|Gaius Makouta
+44|DF|TUR|Bilal Demirağ
+48|GK|BRA|Paulo Victor
+58|MF|ANG|Maestro
+88|MF|TUR|Yusuf Özdemir
+94|DF|KOS|Florent Hadergjonaj
+#RIZ|Çaykur Rizespor|RIZ|Rize|Rize Şehir Stadyumu|Recep Uçar|67|#00843D|#0055A5|9
+2|DF|UZB|Husniddin Aliqulov
+4|DF|HUN|Attila Mocsi
+5|DF|TUR|Tayyip Talha Sanuç
+7|MF|ROU|Valentin Mihăilă
+8|MF|BIH|Dal Varešanović
+9|FW|GAM|Ali Sowe
+10|MF|NGA|Ibrahim Olawoyin
+11|FW|SCO|Adedire Mebude
+14|MF|TUR|Taylan Antalyalı
+17|DF|MAR|Zakaria Ariss
+19|DF|TUR|Umut Erdem
+20|MF|ALB|Qazim Laçi
+21|DF|FRA|Siaka Bakayoko
+22|FW|SEN|Mame Mor Faye
+30|GK|TUR|Zafer Görgen
+31|GK|TUR|Hasan Döne
+32|FW|TUR|Ahmed Kutucu
+37|DF|TUR|Muhammet Taha Şahin
+47|MF|TUR|Emirhan Yılmaz
+53|FW|ROU|Iustin Doicaru
+54|DF|TUR|Mithat Pala
+75|GK|CIV|Yahia Fofana
+93|DF|MLI|Modibo Sagnan
+94|DF|TUR|Yakup Ayan
+99|FW|TUR|Emrecan Bulut
+#KON|Konyaspor|KON|Konya|Konya Büyükşehir Stadyumu|İlhan Palut|67|#00843D|#FFFFFF|9
+1|GK|TUR|Deniz Ertaş
+3|DF|TUR|Yasir Subaşı
+4|DF|TUR|Adil Demirbağ
+5|DF|TUR|Uğurcan Yazğılı
+7|FW|TUR|Tunahan Taşçı
+8|MF|BRA|Pedrinho
+9|MF|TUR|Deniz Türüç
+10|MF|MKD|Enis Bardhi
+12|DF|BRA|Guilherme
+13|GK|TUR|Bahadır Han Güngördü
+15|DF|CRO|Josip Ćalušić
+16|MF|SRB|Marko Jevtović
+17|MF|POR|Diogo Gonçalves
+19|MF|TUR|Ufuk Akyol
+20|DF|CUW|Riechedly Bazoer
+21|MF|KOR|Jo Jin-ho
+22|DF|TUR|Rayyan Baniya
+23|DF|CGO|Yhoan Andzouana
+24|DF|TUR|Arif Boşluk
+29|GK|TUR|Egemen Aydın
+30|MF|TUR|Esat Buğa
+32|MF|NOR|Sander Svendsen
+39|DF|BFA|Adamo Nagalo
+40|FW|COD|Jackson Muleka
+42|MF|NOR|Morten Bjørlo
+70|MF|BEL|Kazeem Olaigbe
+77|MF|TUR|Melih İbrahimoğlu
+99|FW|SVN|Blaž Kramer
+#GAZ|Gaziantep FK|GFK|Gaziantep|Gaziantep Stadyumu|Orhan Ak|66|#D2232A|#000000|8
+2|DF|ESP|Luis Pérez
+3|MF|CIV|Drissa Camara
+4|DF|TUR|Arda Kızıldağ
+5|DF|TUR|Efe Sarıkaya
+6|MF|CIV|Ulrich Meleke
+7|MF|CUW|Juninho Bacuna
+8|MF|NGA|Victor Gidado
+10|MF|POL|Kacper Kozłowski
+11|MF|TUR|Mirza Cihan
+14|DF|SUR|Myenty Abena
+17|MF|GAM|Karamba Gassama
+18|DF|ROU|Deian Sorescu
+19|FW|TUR|Serdar Dursun
+21|DF|CIV|Abakar Sylla
+23|DF|GER|Kerim Çalhanoğlu
+25|GK|POL|Kacper Tobiasz
+27|FW|BIH|Enver Kulašin
+35|GK|TUR|Ataberk Dadakdeniz
+44|MF|ROU|Alexandru Maxim
+46|MF|TUR|Ali Osman Kalın
+61|MF|TUR|Ogün Özçiçek
+77|DF|TUR|Sabahattin Destici
+81|GK|TUR|Cemilhan Aslan
+96|DF|ROU|Florin Ștefan
+97|FW|TUR|Fuat Bavuk
+9|FW|TUR|Halil Dervişoğlu
+#GEN|Gençlerbirliği|GB|Ankara|Eryaman Stadyumu|Bernd Storck|65|#D2232A|#000000|7
+2|DF|BRA|Thalisson
+3|DF|TUR|Hamza Aydar
+5|MF|NGA|Peter Etebo
+6|DF|GRE|Dimitrios Goutas
+9|FW|POR|Pedro Mendes
+10|MF|ITA|Franco Tongya
+11|DF|POR|Kévin Rodrigues
+13|DF|POR|Pedro Pereira
+14|MF|MLI|Adama Traoré
+15|DF|TUR|Arda Çağan Çelik
+17|FW|TUR|Erk Aslan
+20|FW|MLI|Sékou Koïta
+23|GK|TUR|Gökhan Akkan
+35|MF|TUR|Oğulcan Ülgün
+45|FW|LBR|Prince Martor Jr.
+48|MF|TUR|Salih Uçan
+52|MF|TUR|Göktuğ Erdem
+53|DF|TUR|Ensar Çavuşoğlu
+61|GK|TUR|Berk Deniz Çukurcu
+70|GK|TUR|İrfan Can Eğribayat
+77|DF|TUR|Abdurrahim Dursun
+83|MF|POR|Rafael Luís
+88|DF|TUR|Fıratcan Üzüm
+99|FW|TUR|Ayaz Özcan
+40|DF|TUR|Metehan Baltacı
+#SAM|Samsunspor|SAM|Samsun|Samsun 19 Mayıs Stadyumu|Nenad Bjelica|66|#D2232A|#FFFFFF|10
+1|GK|TUR|Okan Kocuk
+2|DF|SWE|Joe Mendes
+4|DF|NED|Rick van Drongelen
+5|MF|TUR|Celil Yüksel
+7|FW|TUR|Elayis Tavsan
+9|FW|CHA|Marius Mouandilmadji
+10|MF|CMR|Olivier Ntcham
+11|MF|TUR|Emre Kılınç
+15|DF|CIV|Ali Badra Diabaté
+16|FW|TUR|Tahsin Bülbül
+17|DF|ISL|Logi Tómasson
+18|DF|TUR|Zeki Yavru
+19|FW|SEN|Cherif Ndiaye
+20|MF|TUR|Yalçın Kayan
+21|MF|DEN|Carlo Holse
+23|DF|TUR|Enes Albak
+24|DF|CRO|Toni Borevković
+25|MF|CMR|Franck Atoen
+28|DF|TUR|Soner Gönül
+29|MF|CGO|Antoine Makoumbou
+30|FW|GAM|Saikuba Jarju
+37|DF|SVK|Ľubomír Šatka
+47|FW|CIV|Jaurès Assoumou
+48|GK|TUR|Efe Berat Töruz
+70|MF|FRA|Tanguy Coulibaly
+73|MF|TUR|Eyüp Değirmenci
+77|MF|POR|Afonso Sousa
+99|FW|GAM|Ebrima Ceesay
+#EYP|Eyüpspor|EYP|Istanbul|Esenyurt Necmi Kadıoğlu Stadyumu|Mustafa Dalcı|64|#6A1B9A|#FFD200|8
+1|GK|TUR|Emre Bilgin
+3|DF|TUR|Arda Yavuz
+5|DF|MAR|Jawad El Yamiq
+7|DF|TUR|Talha Ülvan
+8|MF|CPV|David Costa
+10|MF|MAR|Abdelhamid Sabiri
+11|FW|FRA|Lenny Pintor
+15|MF|FRA|Charles-André Raux-Yao
+18|MF|TUR|Hamza Akman
+21|DF|ITA|Simone Giordano
+25|FW|SEN|Abdou Khadre Sy
+28|MF|TUR|Taşkın İlter
+29|FW|NGR|Ahmed Abdullahi
+33|DF|SCO|Zak Jules
+42|DF|TUR|Berhan Şatlı
+44|DF|TUR|Ömer Ceyhan
+53|FW|TUR|Musa Eren Karakaş
+70|MF|TUR|Mete Demir
+77|MF|POL|Konrad Michalak
+84|FW|CIV|Christ Sadia
+88|MF|CGO|Chandrel Massanga
+98|FW|FRA|Bilal Boutobba
+99|GK|TUR|Umut Keseci
+4|DF|SEN|Diabel Ndoye
