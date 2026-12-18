@@ -3892,7 +3892,210 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "14 December 2026",
+   "satirlar": [
+    {
+     "kod": "GAL",
+     "sayfa": "[[Galatasaray S.K. (football)",
+     "ad": "[[Galatasaray S.K. (football)",
+     "g": 12,
+     "b": 2,
+     "m": 1,
+     "ag": 37,
+     "yg": 19,
+     "ek": 0
+    },
+    {
+     "kod": "TRA",
+     "sayfa": "Trabzonspor",
+     "ad": "Trabzonspor",
+     "g": 11,
+     "b": 1,
+     "m": 3,
+     "ag": 32,
+     "yg": 11,
+     "ek": 0
+    },
+    {
+     "kod": "BEŞ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "AME",
+     "sayfa": "Amedspor",
+     "ad": "Amedspor",
+     "g": 9,
+     "b": 3,
+     "m": 3,
+     "ag": 35,
+     "yg": 19,
+     "ek": 0
+    },
+    {
+     "kod": "FEN",
+     "sayfa": "[[Fenerbahçe S.K. (football)",
+     "ad": "[[Fenerbahçe S.K. (football)",
+     "g": 8,
+     "b": 3,
+     "m": 4,
+     "ag": 39,
+     "yg": 15,
+     "ek": 0
+    },
+    {
+     "kod": "KAS",
+     "sayfa": "[[Kasımpaşa S.K.",
+     "ad": "[[Kasımpaşa S.K.",
+     "g": 7,
+     "b": 6,
+     "m": 2,
+     "ag": 23,
+     "yg": 16,
+     "ek": 0
+    },
+    {
+     "kod": "KOC",
+     "sayfa": "Kocaelispor",
+     "ad": "Kocaelispor",
+     "g": 8,
+     "b": 3,
+     "m": 4,
+     "ag": 20,
+     "yg": 14,
+     "ek": 0
+    },
+    {
+     "kod": "BAŞ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "RİZ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "GÖZ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "ÇOR",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "GEN",
+     "sayfa": "Gençlerbirliği",
+     "ad": "Gençlerbirliği",
+     "g": 4,
+     "b": 3,
+     "m": 8,
+     "ag": 15,
+     "yg": 26,
+     "ek": 0
+    },
+    {
+     "kod": "ERZ",
+     "sayfa": "[[Erzurumspor F.K.",
+     "ad": "[[Erzurumspor F.K.",
+     "g": 4,
+     "b": 3,
+     "m": 8,
+     "ag": 12,
+     "yg": 24,
+     "ek": 0
+    },
+    {
+     "kod": "KON",
+     "sayfa": "Konyaspor",
+     "ad": "Konyaspor",
+     "g": 4,
+     "b": 2,
+     "m": 9,
+     "ag": 13,
+     "yg": 22,
+     "ek": 0
+    },
+    {
+     "kod": "ALA",
+     "sayfa": "Alanyaspor",
+     "ad": "Alanyaspor",
+     "g": 3,
+     "b": 4,
+     "m": 8,
+     "ag": 13,
+     "yg": 25,
+     "ek": 0
+    },
+    {
+     "kod": "SAM",
+     "sayfa": "Samsunspor",
+     "ad": "Samsunspor",
+     "g": 4,
+     "b": 1,
+     "m": 10,
+     "ag": 19,
+     "yg": 36,
+     "ek": 0
+    },
+    {
+     "kod": "GAZ",
+     "sayfa": "[[Gaziantep F.K.",
+     "ad": "[[Gaziantep F.K.",
+     "g": 2,
+     "b": 2,
+     "m": 11,
+     "ag": 11,
+     "yg": 27,
+     "ek": 0
+    },
+    {
+     "kod": "EYÜ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    }
+   ]
+  }
  },
  "TR2": {
   "ad": "Trendyol 1. Lig",
@@ -8307,7 +8510,232 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "6 December 2026",
+   "satirlar": [
+    {
+     "kod": "ANT",
+     "sayfa": "Antalyaspor",
+     "ad": "Antalyaspor",
+     "g": 8,
+     "b": 3,
+     "m": 7,
+     "ag": 27,
+     "yg": 25,
+     "ek": 0
+    },
+    {
+     "kod": "BAN",
+     "sayfa": "Bandırmaspor",
+     "ad": "Bandırmaspor",
+     "g": 4,
+     "b": 6,
+     "m": 7,
+     "ag": 20,
+     "yg": 22,
+     "ek": 0
+    },
+    {
+     "kod": "BAT",
+     "sayfa": "Batman Petrolspor",
+     "ad": "Batman Petrolspor",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "BOD",
+     "sayfa": "[[Bodrum F.K.",
+     "ad": "[[Bodrum F.K.",
+     "g": 8,
+     "b": 6,
+     "m": 4,
+     "ag": 29,
+     "yg": 18,
+     "ek": 0
+    },
+    {
+     "kod": "BOL",
+     "sayfa": "Boluspor",
+     "ad": "Boluspor",
+     "g": 1,
+     "b": 2,
+     "m": 14,
+     "ag": 9,
+     "yg": 37,
+     "ek": 0
+    },
+    {
+     "kod": "BUR",
+     "sayfa": "Bursaspor",
+     "ad": "Bursaspor",
+     "g": 12,
+     "b": 3,
+     "m": 2,
+     "ag": 37,
+     "yg": 14,
+     "ek": 0
+    },
+    {
+     "kod": "ESE",
+     "sayfa": "Esenler Erokspor",
+     "ad": "Esenler Erokspor",
+     "g": 7,
+     "b": 6,
+     "m": 4,
+     "ag": 25,
+     "yg": 19,
+     "ek": 0
+    },
+    {
+     "kod": "FKG",
+     "sayfa": "[[Fatih Karagümrük S.K.",
+     "ad": "[[Fatih Karagümrük S.K.",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "IĞD",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "KAY",
+     "sayfa": "Kayserispor",
+     "ad": "Kayserispor",
+     "g": 10,
+     "b": 4,
+     "m": 3,
+     "ag": 39,
+     "yg": 17,
+     "ek": 0
+    },
+    {
+     "kod": "KEÇ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "MAN",
+     "sayfa": "[[Manisa F.K.",
+     "ad": "[[Manisa F.K.",
+     "g": 4,
+     "b": 6,
+     "m": 8,
+     "ag": 26,
+     "yg": 28,
+     "ek": 0
+    },
+    {
+     "kod": "MAR",
+     "sayfa": "Mardin 1969 Spor",
+     "ad": "Mardin 1969 Spor",
+     "g": 7,
+     "b": 4,
+     "m": 6,
+     "ag": 20,
+     "yg": 19,
+     "ek": 0
+    },
+    {
+     "kod": "MUĞ",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "PEN",
+     "sayfa": "Pendikspor",
+     "ad": "Pendikspor",
+     "g": 4,
+     "b": 5,
+     "m": 9,
+     "ag": 19,
+     "yg": 30,
+     "ek": 0
+    },
+    {
+     "kod": "SAR",
+     "sayfa": "[[Sarıyer S.K.",
+     "ad": "[[Sarıyer S.K.",
+     "g": 5,
+     "b": 5,
+     "m": 6,
+     "ag": 17,
+     "yg": 22,
+     "ek": 0
+    },
+    {
+     "kod": "SİV",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "ÜMR",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    },
+    {
+     "kod": "VAN",
+     "sayfa": "[[Vanspor F.K.",
+     "ad": "[[Vanspor F.K.",
+     "g": 5,
+     "b": 4,
+     "m": 8,
+     "ag": 20,
+     "yg": 29,
+     "ek": 0
+    },
+    {
+     "kod": "İST",
+     "sayfa": "",
+     "ad": "",
+     "g": 0,
+     "b": 0,
+     "m": 0,
+     "ag": 0,
+     "yg": 0,
+     "ek": 0
+    }
+   ]
+  }
  },
  "ENG": {
   "ad": "Premier League",
@@ -12638,7 +13066,11 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "14 December 2026",
+   "satirlar": []
+  }
  },
  "ESP": {
   "ad": "La Liga",
@@ -16696,7 +17128,11 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "14 December 2026",
+   "satirlar": []
+  }
  },
  "ITA": {
   "ad": "Serie A",
@@ -20999,7 +21435,11 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "18 December 2026",
+   "satirlar": []
+  }
  },
  "GER": {
   "ad": "Bundesliga",
@@ -24873,7 +25313,11 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "18 December 2026",
+   "satirlar": []
+  }
  },
  "FRA": {
   "ad": "Ligue 1",
@@ -28481,6 +28925,10 @@
      }
     ]
    }
-  ]
+  ],
+  "tablo": {
+   "guncelleme": "13 December 2026",
+   "satirlar": []
+  }
  }
 }
