@@ -180,7 +180,24 @@ def puan_tablosu(lig):
             k, v = a.split("=", 1)
             par[k.strip()] = v.strip()
     open(os.path.join(OUT, "tablo_debug.txt"), "a", encoding="utf-8").write(f"== {lig['ad']}\n{govde[:1200]}\n")
-    sira = [x.strip() for x in par.get("team_order", "").split(",") if x.strip()]
+    sira = [x.strip() for x in re.split(r"[,\n]", par.get("team_order", "")) if x.strip()]
+    if not sira:
+        sira = [k[5:] for k in par if k.startswith("name_")]
+    # otomatik siralama: match_A_B = skor parametrelerinden W/D/L hesapla
+    hesap = {}
+    for k, v in par.items():
+        m = re.match(r"match_([A-Za-z0-9]+)_([A-Za-z0-9]+)$", k)
+        if not m:
+            continue
+        sk = re.search(r"(\d+)\s*[–—-]\s*(\d+)", temizle(v))
+        if not sk:
+            continue
+        a_, b_, x, y = m.group(1), m.group(2), int(sk.group(1)), int(sk.group(2))
+        for kod, ag, yg in ((a_, x, y), (b_, y, x)):
+            h_ = hesap.setdefault(kod, dict(g=0, b=0, m=0, ag=0, yg=0))
+            h_["ag"] += ag; h_["yg"] += yg
+            h_["g" if ag > yg else "b" if ag == yg else "m"] += 1
+
     satirlar = []
     for kod in sira:
         isim = par.get("name_" + kod, "")
@@ -189,7 +206,11 @@ def puan_tablosu(lig):
         def sayi(k):
             m = re.match(r"\s*(-?\d+)", par.get(k + "_" + kod, "") or "")
             return int(m.group(1)) if m else 0
-        satirlar.append(dict(kod=kod, sayfa=hedef, ad=temizle(isim), g=sayi("win"), b=sayi("draw"), m=sayi("loss"), ag=sayi("gf"), yg=sayi("ga"), ek=sayi("adjust_points")))
+        h_ = hesap.get(kod)
+        if h_ and sayi("win") + sayi("draw") + sayi("loss") == 0:
+            satirlar.append(dict(kod=kod, sayfa=hedef, ad=temizle(isim), ek=sayi("adjust_points"), **h_))
+        else:
+            satirlar.append(dict(kod=kod, sayfa=hedef, ad=temizle(isim), g=sayi("win"), b=sayi("draw"), m=sayi("loss"), ag=sayi("gf"), yg=sayi("ga"), ek=sayi("adjust_points")))
     tarih = temizle(par.get("update", ""))
     rapor.append(f"{lig['ad']} tablosu: {len(satirlar)} takim, guncelleme: {tarih}")
     return dict(guncelleme=tarih, satirlar=satirlar)
