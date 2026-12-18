@@ -163,9 +163,23 @@ def puan_tablosu(lig):
         rapor.append(f"!! puan tablosu yok: {lig['ad']}")
         return None
     govde = re.sub(r"<!--.*?-->", "", govde, flags=re.S)
-    par = {}
-    for m in re.finditer(r"\|\s*([A-Za-z0-9_ ]+?)\s*=\s*([^|\n]*(?:\[\[[^\]]*\]\][^|\n]*)*)", govde):
-        par[m.group(1).strip()] = m.group(2).strip()
+    # ust seviye "|" ile bol ([[...]] ve {{...}} icindekileri koru)
+    par, derin, parca, alanlar = {}, 0, "", []
+    i = 0
+    while i < len(govde):
+        iki = govde[i:i + 2]
+        if iki in ("[[", "{{"): derin += 1; parca += iki; i += 2; continue
+        if iki in ("]]", "}}"): derin -= 1; parca += iki; i += 2; continue
+        ch = govde[i]
+        if ch == "|" and derin == 0: alanlar.append(parca); parca = ""
+        else: parca += ch
+        i += 1
+    alanlar.append(parca)
+    for a in alanlar:
+        if "=" in a:
+            k, v = a.split("=", 1)
+            par[k.strip()] = v.strip()
+    open(os.path.join(OUT, "tablo_debug.txt"), "a", encoding="utf-8").write(f"== {lig['ad']}\n{govde[:1200]}\n")
     sira = [x.strip() for x in par.get("team_order", "").split(",") if x.strip()]
     satirlar = []
     for kod in sira:
