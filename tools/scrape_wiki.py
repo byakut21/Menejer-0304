@@ -162,6 +162,7 @@ def puan_tablosu(lig):
     if not govde:
         rapor.append(f"!! puan tablosu yok: {lig['ad']}")
         return None
+    govde = re.sub(r"<!--.*?-->", "", govde, flags=re.S)
     par = {}
     for m in re.finditer(r"\|\s*([A-Za-z0-9_ ]+?)\s*=\s*([^|\n]*(?:\[\[[^\]]*\]\][^|\n]*)*)", govde):
         par[m.group(1).strip()] = m.group(2).strip()
@@ -171,18 +172,30 @@ def puan_tablosu(lig):
         isim = par.get("name_" + kod, "")
         lm = LINK.search(isim)
         hedef = lm.group(1).strip() if lm else temizle(isim)
-        sayi = lambda k: int(re.sub(r"[^0-9-]", "", par.get(k + "_" + kod, "0") or "0") or 0)
+        def sayi(k):
+            m = re.match(r"\s*(-?\d+)", par.get(k + "_" + kod, "") or "")
+            return int(m.group(1)) if m else 0
         satirlar.append(dict(kod=kod, sayfa=hedef, ad=temizle(isim), g=sayi("win"), b=sayi("draw"), m=sayi("loss"), ag=sayi("gf"), yg=sayi("ga"), ek=sayi("adjust_points")))
     tarih = temizle(par.get("update", ""))
     rapor.append(f"{lig['ad']} tablosu: {len(satirlar)} takim, guncelleme: {tarih}")
     return dict(guncelleme=tarih, satirlar=satirlar)
+
+def guvenli_tablo(lig):
+    try:
+        return puan_tablosu(lig)
+    except Exception as e:
+        rapor.append(f"!! {lig['ad']} tablo hatasi: {e}")
+        return None
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "--tablo":  # sadece puan tablolarini guncelle
         yol = os.path.join(OUT, "kadrolar.json")
         sonuc = json.load(open(yol, encoding="utf-8"))
         for lig in LIGLER:
-            sonuc[lig["id"]]["tablo"] = puan_tablosu(lig)
+            try:
+                sonuc[lig["id"]]["tablo"] = puan_tablosu(lig)
+            except Exception as e:
+                rapor.append(f"!! {lig['ad']} tablo hatasi: {e}")
         json.dump(sonuc, open(yol, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         open(os.path.join(OUT, "rapor_tablo.txt"), "w", encoding="utf-8").write("\n".join(rapor) + "\n")
         return
@@ -209,7 +222,7 @@ def main():
                          sehir=infobox(wt, "city|location"), r1=renk(wt, "body1"), r2=renk(wt, "shorts1"), r3=renk(wt, "socks1"), oyuncular=k)
             liste.append(bilgi)
             rapor.append(f"   {gercek}: {len(k)} oyuncu, TD: {bilgi['td']}, stad: {bilgi['stad']}")
-        sonuc[lig["id"]] = dict(ad=lig["ad"], ulke=lig["ulke"], takimlar=liste, tablo=puan_tablosu(lig))
+        sonuc[lig["id"]] = dict(ad=lig["ad"], ulke=lig["ulke"], takimlar=liste, tablo=guvenli_tablo(lig))
         print(lig["ad"], len(liste), file=sys.stderr)
     json.dump(sonuc, open(os.path.join(OUT, "kadrolar.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(OUT, "rapor.txt"), "w", encoding="utf-8").write("\n".join(rapor) + "\n")
